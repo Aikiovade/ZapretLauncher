@@ -17,3 +17,11 @@ keys.json
 .pytest_cache/
 rust-launcher/target/
 /zapret_data/
+
+# Local development files
+/tests/
+/test_launcher.py
+/tools/ci_update_manifest.py
+/strategy_builder.py
+/win_taskbar.py
+/update_info_beta.json
