@@ -1,4 +1,4 @@
-"""ZapretLauncher 17.6.1 • WebView2"""
+"""ZapretLauncher 17.6.2 • WebView2"""
 
 import winsound
 import profile_checks
@@ -833,6 +833,14 @@ class Api:
             return {"ok": False}
 
     def perform_update(self):
+        if not self._pending.acquire(False):
+            return {"ok": False, "error": "busy"}
+        try:
+            return self._update_when_idle()
+        finally:
+            self._pending.release()
+
+    def _update_when_idle(self):
         if (
             core.is_dev_mode()
             or not getattr(sys, "frozen", False)
@@ -902,7 +910,8 @@ class Api:
         expected = (info.get("installer_sha256") or "").lower()
         if not expected:
             return {"ok": False, "error": "no_installer"}
-        tmp = os.path.join(os.environ.get("TEMP", "."), "ZapretLauncher-Setup.exe")
+        fd, tmp = tempfile.mkstemp(prefix="ZapretLauncher-", suffix="-setup.exe")
+        os.close(fd)
         ok, error = self._download_update_file(info, "installer_url", expected, tmp)
         if not ok:
             return {"ok": False, "error": error}
@@ -913,8 +922,8 @@ class Api:
         )
         if not core.launch_installer_and_restart(tmp):
             return {"ok": False, "error": "launch"}
-        self._shutdown()
-        os._exit(0)
+        self.quit_app()
+        return {"ok": True}
 
     def get_changelog(self):
         return core.CHANGELOG

@@ -731,8 +731,17 @@ async function checkVersion(button){
   }finally{button.disabled=false; button.textContent=T('btn_update_check');}
 }
 async function doUpdate(){
-  const r = await api('perform_update');
-  if(r && !r.ok) toast(T('update_apply_fail'));
+  const button=id('upd').querySelector('button');
+  if(button.disabled)return;
+  button.disabled=true;
+  button.textContent=tr('Загрузка обновления…','Downloading update…');
+  try{
+    const r=await api('perform_update');
+    if(!r?.ok)toast(T('update_apply_fail'));
+  }finally{
+    button.disabled=false;
+    button.textContent=T('btn_update_install');
+  }
 }
 async function updateZapret(){
   const r = await api('check_zapret_update');

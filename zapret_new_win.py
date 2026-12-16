@@ -27,7 +27,7 @@ import ed25519
 # ======================================================================
 # 1. КОНФИГУРАЦИЯ И ПУТИ
 # ======================================================================
-CURRENT_VERSION = "17.6.1"
+CURRENT_VERSION = "17.6.2"
 UPDATE_VERSION_URL = (
     "https://raw.githubusercontent.com/Aikiovade/ZapretLauncher/main/update_info.json"
 )
@@ -68,6 +68,7 @@ SOUND_STOP_FILE = os.path.join("sounds", "stop.wav")
 
 # CHANGELOG:BEGIN (генерируется tools/sync_changelog.py из CHANGELOG.md — не править вручную)
 CHANGELOG = [
+    ("v17.6.2", ["Установщик ждёт освобождения Zapret.exe перед обновлением."]),
     ("v17.6.1", ["Исправлено отображение значка ярлыков на рабочем столе и в меню «Пуск»."]),
     (
         "v17.6",

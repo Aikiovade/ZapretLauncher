@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🚀 ZapretLauncher v17.6.1
+# 🚀 ZapretLauncher v17.6.2
 
 ### **Удобный и производительный лаунчер для автоматической настройки и управления обходом блокировок Zapret (YouTube, Discord) и ускорения Telegram в Windows**
 
@@ -25,9 +25,9 @@
 
 ---
 
-## Установка 17.6.1
+## Установка 17.6.2
 
-Для Windows 10 и 11 x64 [скачайте установщик ZapretLauncher 17.6.1](https://github.com/Aikiovade/ZapretLauncher/releases/download/v17.6.1/ZapretLauncher-17.6.1-setup.exe). Закройте предыдущую версию в трее, запустите установщик и нажмите «Установить». Ярлык ZapretLauncher автоматически появится на рабочем столе всех пользователей. В приложении используется [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+Для Windows 10 и 11 x64 [скачайте установщик ZapretLauncher 17.6.2](https://github.com/Aikiovade/ZapretLauncher/releases/download/v17.6.2/ZapretLauncher-17.6.2-setup.exe). Закройте предыдущую версию в трее, запустите установщик и нажмите «Установить». Ярлык ZapretLauncher автоматически появится на рабочем столе всех пользователей. В приложении используется [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 
 Откройте список стратегий и нажмите «Проверить все». При успешной проверке лаунчер выберет и запустит лучший профиль. При отмене или отсутствии успешных подключений запуск не выполняется.
 
@@ -41,7 +41,7 @@
 
 В настройках нажмите «Обновления». Если доступна новая версия, остановите активную стратегию и нажмите «Установить обновление». Лаунчер сверит SHA-256 установщика и запустит его. После успешной установки приложение откроется снова.
 
-Версия 17.6.1 читает файл `update_info.json` из ветки `main`. Поля `installer_url` и `installer_sha256` относятся к установщику. Поля `download_url` и `hash` нужны старым клиентам для замены исполняемого файла. Обновляйте манифест после публикации файлов релиза.
+Версия 17.6.2 читает файл `update_info.json` из ветки `main`. Поля `installer_url` и `installer_sha256` относятся к установщику. Поля `download_url` и `hash` нужны старым клиентам для замены исполняемого файла. Обновляйте манифест после публикации файлов релиза.
 
 ## ⌨️ Горячие клавиши
 
@@ -53,7 +53,7 @@
 
 ## 🛠️ Сборка из исходного кода
 
-Понадобятся Python 3.11 и Inno Setup 6.7 с командой `iscc` в PATH. Для ручной установки используйте файл `dist/ZapretLauncher-17.6.1-setup.exe`.
+Понадобятся Python 3.11 и Inno Setup 6.7 с командой `iscc` в PATH. Для ручной установки используйте файл `dist/ZapretLauncher-17.6.2-setup.exe`.
 
 ```powershell
 python -m pip install -r requirements.txt pyinstaller

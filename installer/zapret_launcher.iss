@@ -1,5 +1,5 @@
 ﻿#define AppName "ZapretLauncher"
-#define AppVersion "17.6.1"
+#define AppVersion "17.6.2"
 #define ShortcutIcon "Zapret-" + AppVersion + ".ico"
 #ifndef Payload
   #define Payload "..\dist\Zapret.exe"
@@ -53,6 +53,10 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [CustomMessages]
 russian.Close=Закрыть
 english.Close=Close
+russian.Closing=Ожидание закрытия ZapretLauncher
+english.Closing=Waiting for ZapretLauncher to close
+russian.Locked=Файл Zapret.exe занят. Закройте ZapretLauncher через меню в трее и повторите установку. Если окно уже закрыто, перезагрузите Windows перед повторной попыткой.
+english.Locked=Zapret.exe is in use. Exit ZapretLauncher from the system tray and retry. If it has already closed, restart Windows before trying again.
 russian.Install=Установить
 english.Install=Install
 russian.Start=Открыть лаунчер
@@ -108,6 +112,7 @@ Filename: "{app}\Zapret.exe"; Flags: nowait skipifnotsilent runascurrentuser; Ch
 
 [Code]
 var
+  WaitPage: TOutputProgressWizardPage;
   Scene: TPanel;
   Art, Action, Meter: TBitmapImage;
   Title, Line1, Line2, Footer, Dismiss: TLabel;
@@ -127,11 +132,105 @@ begin
   Result := RegQueryStringValue(Root, 'Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}', 'pv', Ver) and (Ver <> '') and (Ver <> '0.0.0.0');
 end;
 
-function PrepareToInstall(var NeedsRestart: Boolean): String;
+function LauncherReleased: Boolean;
+var
+  Stream: TFileStream;
+  Path: String;
 begin
+  Path := ExpandConstant('{app}\Zapret.exe');
+  Result := True;
+  if not FileExists(Path) then Exit;
+  try
+    Stream := TFileStream.Create(Path, fmOpenReadWrite or fmShareDenyNone);
+    Stream.Free;
+  except
+    Result := False;
+  end;
+end;
+
+// Only old one-file releases can leave a bootloader after the UI has exited.
+function LegacyStub: Integer;
+var
+  Locator, Services, Matches, Proc, Children: Variant;
+  Pid, Threads: Integer;
+  Path, Digest: String;
+begin
+  Result := 0;
+  try
+    if CheckForMutexes('ZapretLauncherSingleInstanceMutex') then Exit;
+    Path := ExpandConstant('{app}\Zapret.exe');
+    Digest := Uppercase(GetSHA256OfFile(Path));
+    if (Digest <> '96260937E247EF0241E0BCF82ED95C4EFCD116C159640B1717337827EDC66C89') and
+       (Digest <> 'CF274E5203837E53EF000C02ED9BBE04463F4A249ED479E1829B47CCA37D0AE6') then Exit;
+    Locator := CreateOleObject('WbemScripting.SWbemLocator');
+    Services := Locator.ConnectServer('.', 'root\CIMV2');
+    Matches := Services.ExecQuery('SELECT * FROM Win32_Process WHERE Name="Zapret.exe"');
+    if Matches.Count <> 1 then Exit;
+    Proc := Matches.ItemIndex(0);
+    if CompareText(Proc.ExecutablePath, Path) <> 0 then Exit;
+    Pid := Proc.ProcessId;
+    Threads := Proc.ThreadCount;
+    if (Pid <= 0) or (Threads > 4) then Exit;
+    Children := Services.ExecQuery('SELECT ProcessId FROM Win32_Process WHERE ParentProcessId=' + IntToStr(Pid));
+    if Children.Count <> 0 then Exit;
+    Result := Pid;
+  except
+    Log('Could not verify old launcher: ' + GetExceptionMessage);
+  end;
+end;
+
+function OpenProcess(Access: Cardinal; Inherit: Boolean; Pid: Integer): THandle;
+  external 'OpenProcess@kernel32.dll stdcall';
+function TerminateProcess(Process: THandle; Code: Cardinal): Boolean;
+  external 'TerminateProcess@kernel32.dll stdcall';
+function CloseHandle(Handle: THandle): Boolean;
+  external 'CloseHandle@kernel32.dll stdcall';
+
+procedure ReleaseLegacyStub(Pid: Integer);
+var
+  Handle: THandle;
+begin
+  if Pid = 0 then Exit;
+  Handle := OpenProcess(1, False, Pid);
+  if Handle = 0 then Exit;
+  try
+    if (LegacyStub = Pid) and not CheckForMutexes('ZapretLauncherSingleInstanceMutex') then
+      if TerminateProcess(Handle, 0) then Log('Closed verified legacy bootloader');
+  finally
+    CloseHandle(Handle);
+  end;
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  I, Candidate: Integer;
+begin
+  Candidate := 0;
   Result := '';
-  if not (HasRuntime(HKLM32) or HasRuntime(HKCU32)) then
+  if not (HasRuntime(HKLM32) or HasRuntime(HKCU32)) then begin
     Result := CustomMessage('Runtime') + #13#10 + 'https://developer.microsoft.com/microsoft-edge/webview2/';
+    Exit;
+  end;
+  if not Relaunch or LauncherReleased then Exit;
+  Log('Waiting for the previous launcher to release Zapret.exe');
+  Scene.Visible := False;
+  WaitPage.Show;
+  try
+    for I := 1 to 150 do begin
+      WaitPage.SetProgress(I, 150);
+      Sleep(100);
+      if I = 40 then Candidate := LegacyStub;
+      if I = 65 then ReleaseLegacyStub(Candidate);
+      if LauncherReleased then begin
+        Log('Launcher released Zapret.exe');
+        Exit;
+      end;
+    end;
+    Result := CustomMessage('Locked');
+    Log(Result);
+  finally
+    WaitPage.Hide;
+  end;
 end;
 
 function Picture(X, Y, W, H: Integer): TBitmapImage;
@@ -191,6 +290,7 @@ end;
 
 procedure InitializeWizard;
 begin
+  WaitPage := CreateOutputProgressPage(CustomMessage('Closing'), 'ZapretLauncher {#AppVersion}');
   WizardForm.ClientWidth := ScaleX(720);
   WizardForm.ClientHeight := ScaleY(416);
   Scene := TPanel.Create(WizardForm);

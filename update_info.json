@@ -1,11 +1,12 @@
 {
-  "version": "17.6.1",
-  "hash": "CF274E5203837E53EF000C02ED9BBE04463F4A249ED479E1829B47CCA37D0AE6",
-  "download_url": "https://github.com/Aikiovade/ZapretLauncher/releases/download/v17.6.1/Zapret-17.6.1-update.bin",
+  "version": "17.6.2",
+  "hash": "C78DF15B7E14276405B544C66C99DFC71ACDE6718A170CE379DB8670752E9722",
+  "download_url": "https://github.com/Aikiovade/ZapretLauncher/releases/download/v17.6.2/Zapret-17.6.2-update.bin",
   "changelog": [
-    "Исправлено отображение старой иконки на рабочем столе и в меню «Пуск» после обновления."
+    "Исправлена остановка обновления при занятом Zapret.exe в версиях 17.6 и 17.6.1.",
+    "Во время загрузки обновления повторное нажатие кнопки отключено."
   ],
   "package": "zapret-discord-youtube-2.0.0",
-  "installer_url": "https://github.com/Aikiovade/ZapretLauncher/releases/download/v17.6.1/ZapretLauncher-17.6.1-setup.exe",
-  "installer_sha256": "1F1898D57AD21830B1178003F840850BC3B72E55A8DAD42C4AE47DC23126B35C"
+  "installer_url": "https://github.com/Aikiovade/ZapretLauncher/releases/download/v17.6.2/ZapretLauncher-17.6.2-setup.exe",
+  "installer_sha256": "9B7F7DCACB8C755436D6573B6E93659D4C0A6181D86BA41F2050B59CDD5AA3C5"
 }
