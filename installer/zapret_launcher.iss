@@ -1,5 +1,6 @@
 ﻿#define AppName "ZapretLauncher"
-#define AppVersion "17.6"
+#define AppVersion "17.6.1"
+#define ShortcutIcon "Zapret-" + AppVersion + ".ico"
 #ifndef Payload
   #define Payload "..\dist\Zapret.exe"
 #endif
@@ -10,10 +11,10 @@ AppVersion={#AppVersion}
 AppPublisher=Aikiovade
 AppPublisherURL=https://github.com/Aikiovade/ZapretLauncher
 AppSupportURL=https://github.com/Aikiovade/ZapretLauncher/issues
-VersionInfoVersion={#AppVersion}.0.0
+VersionInfoVersion={#AppVersion}.0
 VersionInfoDescription=ZapretLauncher by Aikio
 SetupIconFile=..\icon.ico
-UninstallDisplayIcon={app}\Zapret.exe
+UninstallDisplayIcon={app}\{#ShortcutIcon}
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
@@ -36,6 +37,7 @@ OutputDir=..\dist
 Compression=lzma2/fast
 SolidCompression=yes
 RestartApplications=no
+ChangesAssociations=yes
 WizardStyle=modern dark includetitlebar
 WizardSizePercent=110
 DisableWelcomePage=no
@@ -75,12 +77,14 @@ russian.Runtime=Для запуска нужен Microsoft Edge WebView2 Runtime
 english.Runtime=Please install Microsoft Edge WebView2 Runtime from Microsoft, then run setup again.
 
 [Files]
+Source: "..\icon.ico"; DestDir: "{app}"; DestName: "{#ShortcutIcon}"; Flags: ignoreversion
 Source: "alpine.bmp"; Flags: dontcopy
 Source: "{#Payload}"; DestDir: "{app}"; Flags: ignoreversion
 #ifndef Sandbox
 [Dirs]
 Name: "{commonappdata}\ZapretLauncher"; Permissions: admins-full users-readexec
 [InstallDelete]
+Type: files; Name: "{app}\Zapret-17.6.ico"
 Type: files; Name: "{app}\ZapretWeb.exe"
 Type: files; Name: "{app}\ZapretWeb.exe.old"
 Type: files; Name: "{app}\Zapret.exe.old"
@@ -88,10 +92,15 @@ Type: files; Name: "{app}\Zapret.exe.new"
 #endif
 [Icons]
 #ifdef Sandbox
-Name: "{app}\Desktop\{#AppName}"; Filename: "{app}\Zapret.exe"; WorkingDir: "{app}"
+#define DesktopRoot "{app}\Desktop"
+#define MenuRoot "{app}\Menu"
 #else
-Name: "{group}\{#AppName}"; Filename: "{app}\Zapret.exe"
-Name: "{commondesktop}\{#AppName}"; Filename: "{app}\Zapret.exe"; WorkingDir: "{app}"
+#define DesktopRoot "{commondesktop}"
+#define MenuRoot "{group}"
+#endif
+Name: "{#MenuRoot}\{#AppName}"; Filename: "{app}\Zapret.exe"; WorkingDir: "{app}"; IconFilename: "{app}\{#ShortcutIcon}"; IconIndex: 0
+Name: "{#DesktopRoot}\{#AppName}"; Filename: "{app}\Zapret.exe"; WorkingDir: "{app}"; IconFilename: "{app}\{#ShortcutIcon}"; IconIndex: 0
+#ifndef Sandbox
 [Run]
 Filename: "{app}\Zapret.exe"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent runascurrentuser
 Filename: "{app}\Zapret.exe"; Flags: nowait skipifnotsilent runascurrentuser; Check: Relaunch

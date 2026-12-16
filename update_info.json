@@ -1,14 +1,11 @@
 {
-  "version": "17.6",
-  "hash": "96260937E247EF0241E0BCF82ED95C4EFCD116C159640B1717337827EDC66C89",
-  "download_url": "https://github.com/Aikiovade/ZapretLauncher/releases/download/v17.6/Zapret-17.6-update.bin",
+  "version": "17.6.1",
+  "hash": "CF274E5203837E53EF000C02ED9BBE04463F4A249ED479E1829B47CCA37D0AE6",
+  "download_url": "https://github.com/Aikiovade/ZapretLauncher/releases/download/v17.6.1/Zapret-17.6.1-update.bin",
   "changelog": [
-    "Обновлён интерфейс на WebView2, анимация запуска и иконка приложения.",
-    "После проверки профилей автоматически включается лучший рабочий вариант.",
-    "Обновлено управление Telegram и отображение состояния в трее.",
-    "В комплект входит Flowseal 2.0.0. Установщик создаёт ярлык на рабочем столе."
+    "Исправлено отображение старой иконки на рабочем столе и в меню «Пуск» после обновления."
   ],
   "package": "zapret-discord-youtube-2.0.0",
-  "installer_url": "https://github.com/Aikiovade/ZapretLauncher/releases/download/v17.6/ZapretLauncher-17.6-setup.exe",
-  "installer_sha256": "D093CC69AAD7704C9E2AC8BF25F726C2CD41CAEC3B92FD3855805C80F13560E5"
+  "installer_url": "https://github.com/Aikiovade/ZapretLauncher/releases/download/v17.6.1/ZapretLauncher-17.6.1-setup.exe",
+  "installer_sha256": "1F1898D57AD21830B1178003F840850BC3B72E55A8DAD42C4AE47DC23126B35C"
 }

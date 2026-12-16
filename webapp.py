@@ -1,4 +1,4 @@
-"""ZapretLauncher 17.6 • WebView2"""
+"""ZapretLauncher 17.6.1 • WebView2"""
 
 import winsound
 import profile_checks
