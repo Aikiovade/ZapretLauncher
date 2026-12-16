@@ -1648,7 +1648,7 @@ def record_install_mode():
             "mode": update_mode(),
             "exe": exe_name,
             "dir": EXE_DIR,
-            "components": "web" if exe_name.lower() == "zapretweb.exe" else "tk",
+            "components": "web",
         }
         ensure_app_data()
         tmp = install_mode_path() + ".tmp"
@@ -1670,21 +1670,9 @@ def recorded_install_mode():
         return {}
 
 
-def installed_components():
-    """Компонент для silent-апдейта: 'web' | 'tk' (install_mode.json или имя exe)."""
-    recorded = recorded_install_mode().get("components")
-    if recorded in ("web", "tk"):
-        return recorded
-    return (
-        "web"
-        if os.path.basename(current_exe_path()).lower() == "zapretweb.exe"
-        else "tk"
-    )
-
-
 def installed_exe_path(exe_name=None):
     """Путь установленного exe (совпадает с DefaultDirName={autopf}\\ZapretLauncher в .iss)."""
-    name = exe_name or recorded_install_mode().get("exe") or INSTALLED_EXE_NAME
+    name = exe_name or INSTALLED_EXE_NAME
     base = os.environ.get("ProgramFiles") or os.path.join(
         os.environ.get("SystemDrive", "C:") + os.sep, "Program Files"
     )
@@ -1698,23 +1686,13 @@ def installer_update_available(info):
     return bool(url and sha) and is_trusted_update_url(url)
 
 
-def launch_installer_and_restart(setup_path, components=None):
-    """Запускает Setup.exe /SILENT и после установки — установленный exe (detached cmd).
-
-    components: 'web' | 'tk' — сохранить выбор интерфейса при silent-обновлении.
-    Вызывающий код после успешного запуска должен немедленно завершиться (os._exit).
-    """
+def launch_installer_and_restart(setup_path):
+    """The installer launches the updated application after a successful install."""
     try:
-        exe = installed_exe_path()
-        si = subprocess.STARTUPINFO()
-        si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-        si.wShowWindow = subprocess.SW_HIDE
-        cmd = f'start "" /wait "{setup_path}" /SILENT /NORESTART /CLOSEAPPLICATIONS'
-        if components in ("web", "tk"):
-            cmd += f' /COMPONENTS="{components}" /UI={components}'
-        cmd += f' && start "" "{exe}"'
         subprocess.Popen(
-            ["cmd", "/c", cmd], startupinfo=si, creationflags=0x08000000, close_fds=True
+            [setup_path, "/SILENT", "/NORESTART", "/CLOSEAPPLICATIONS", "/RELAUNCH=1"],
+            close_fds=True,
+            env=dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT="1"),
         )
         return True
     except Exception as e:

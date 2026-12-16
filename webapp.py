@@ -198,9 +198,6 @@ class Api:
                         for name, row in report.get("results", {}).items()
                         if isinstance(row, dict)
                     }
-                self.update_channel = d.get(
-                    "update_channel", core.DEFAULT_UPDATE_CHANNEL
-                )
                 self.quality = d.get("quality", "auto")
                 self.theme_mode = d.get("theme_mode", "dark")
                 self.hotkey_toggle = d.get("hotkey_toggle", "Ctrl+Shift+Z")
@@ -250,7 +247,6 @@ class Api:
                     "profiles": self.profiles,
                     "scores": self.strategy_scores,
                     "profile_report": self.profile_report,
-                    "update_channel": self.update_channel,
                     "quality": self.quality,
                     "theme_mode": self.theme_mode,
                     "hotkey_toggle": self.hotkey_toggle,
@@ -304,8 +300,6 @@ class Api:
             "profiles": self.profiles,
             "scores": self.strategy_scores,
             "compact": self._compact,
-            "update_channel": self.update_channel,
-            "rollback_available": os.path.exists(core.current_exe_path() + ".old"),
             "quality": self.quality,
             "effective_quality": self._effective_quality(),
             "battery": self.battery,
@@ -536,7 +530,6 @@ class Api:
             "sound": "sound_enabled",
             "snow": "snow_enabled",
             "minimized": "start_minimized",
-            "update_channel": "update_channel",
             "quality": "quality",
             "theme_mode": "theme_mode",
             "hotkey_toggle": "hotkey_toggle",
@@ -555,8 +548,6 @@ class Api:
             self._apply_discord_setting()
             self._save_config()
             return {"ok": True}
-        if key == "update_channel" and str(value).lower() not in core.UPDATE_CHANNELS:
-            return {"ok": False}
         if key == "quality" and str(value) not in ("auto", "low", "medium", "high"):
             return {"ok": False}
         if key == "theme_mode" and str(value) not in ("dark", "light"):
@@ -855,13 +846,9 @@ class Api:
             return {"ok": False}
         if not core.manifest_signature_ok(info):
             return {"ok": False, "error": "signature"}
-        mode = core.update_mode()
-        if mode == "installed" and core.installer_update_available(info):
-            result = self._perform_installer_update(info)
-            if result.get("ok") or result.get("error") != "download":
-                return result
-            core.log_error("Апдейтер: установщик недоступен, фолбэк на self-update exe")
-        return self._perform_exe_update(info)
+        if not core.installer_update_available(info):
+            return {"ok": False, "error": "no_installer"}
+        return self._perform_installer_update(info)
 
     def _download_update_file(self, info, key, expected_hash, tmp_path):
         """Скачать файл обновления (SSL + лимит размера + sha256). -> (ok, error)"""
@@ -924,89 +911,10 @@ class Api:
             version=info.get("version"),
             channel=self.update_channel,
         )
-        if not core.launch_installer_and_restart(
-            tmp, components=core.installed_components()
-        ):
+        if not core.launch_installer_and_restart(tmp):
             return {"ok": False, "error": "launch"}
         self._shutdown()
         os._exit(0)
-
-    def _perform_exe_update(self, info):
-        """Portable/фолбэк: self-update exe (download -> hash -> swap -> restart)."""
-        try:
-            expected = (info.get("hash") or "").lower()
-            if not expected:
-                return {"ok": False}
-            tmp = os.path.join(os.environ.get("TEMP", "."), "Zapret_Update.exe")
-            ok, error = self._download_update_file(info, "download_url", expected, tmp)
-            if not ok:
-                return {"ok": False, "error": error}
-            cur = core.current_exe_path()
-            new = cur + ".new"
-            shutil.copy2(tmp, new)
-            old = cur + ".old"
-            try:
-                if os.path.exists(old):
-                    os.remove(old)
-                os.replace(cur, old)
-                try:
-                    os.replace(new, cur)
-                except OSError:
-                    os.replace(old, cur)
-                    raise
-            except Exception as e:
-                core.log_error(f"webapp update swap: {e}")
-                return {"ok": False}
-            core.log_event(
-                "update_applied",
-                version=info.get("version"),
-                channel=self.update_channel,
-            )
-            self._shutdown()
-            subprocess.Popen(
-                [cur],
-                close_fds=True,
-                env=dict(
-                    os.environ, PYINSTALLER_RESET_ENVIRONMENT="1", ZAPRET_RESTART="1"
-                ),
-            )
-            os._exit(0)
-        except Exception as e:
-            core.log_error(f"webapp perform_update: {e}")
-            return {"ok": False}
-
-    def rollback_update(self):
-        """F2: откат на предыдущую версию exe (резервная копия .old от последнего обновления)."""
-        cur = core.current_exe_path()
-        old = cur + ".old"
-        if not os.path.exists(old):
-            return {"ok": False, "error": "no_backup"}
-        try:
-            keep = cur + ".rollback"
-            try:
-                if os.path.exists(keep):
-                    os.remove(keep)
-            except OSError:
-                pass
-            os.replace(cur, keep)
-            try:
-                os.replace(old, cur)
-            except Exception:
-                os.replace(keep, cur)
-                raise
-            core.log_event("update_rollback", exe=cur)
-            self._shutdown()
-            subprocess.Popen(
-                [cur],
-                close_fds=True,
-                env=dict(
-                    os.environ, PYINSTALLER_RESET_ENVIRONMENT="1", ZAPRET_RESTART="1"
-                ),
-            )
-            os._exit(0)
-        except Exception as e:
-            core.log_error(f"webapp rollback: {e}")
-            return {"ok": False, "error": "swap"}
 
     def get_changelog(self):
         return core.CHANGELOG
@@ -1580,7 +1488,6 @@ def bridge(api):
         "probe_now",
         "quit_app",
         "report_problem",
-        "rollback_update",
         "run_tests",
         "save_list",
         "save_network_profile",

@@ -357,15 +357,11 @@
   <div id="discordhint" style="font-size:11px;color:var(--muted);margin:-6px 0 8px 0"></div>
   <div class="row"><span data-i18n="idle_lbl">Скрывать при простое (мин)</span>
     <input id="idlemin" type="number" min="0" max="240" style="width:70px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px"></div>
-  <div class="row"><span data-i18n="update_channel_lbl">Канал обновлений</span><span>
-    <button class="chip" id="ch-stable" onclick="setChannel('stable')">stable</button>
-    <button class="chip" id="ch-beta" onclick="setChannel('beta')">beta</button></span></div>
 <div class="btns">    <button class="chip" onclick="api('open_logs')" data-i18n="logs">Логи</button>
     <button class="chip" onclick="openLists()" data-i18n="btn_lists">Списки</button>
     <button class="chip" onclick="api('export_config')" data-i18n="btn_export">Экспорт</button>
     <button class="chip" onclick="api('import_config')" data-i18n="btn_import">Импорт</button>
     <button class="chip" onclick="updateZapret()" data-i18n="btn_pkg">Пакет Flowseal</button>
-    <button class="chip" id="rollbackbtn" style="display:none" onclick="doRollback()" data-i18n="btn_rollback">Откатиться</button>
 </div></details>
 <div class="row"><span data-i18n="lang_label">Язык</span><button class="chip" id="t-lang" onclick="tgl('lang',this)"><b id="langcode">RU</b> ⇄</button></div><div class="btns">    <button class="chip" onclick="checkVersion(this)" data-i18n="btn_update_check">Обновление</button>
     <button class="chip" onclick="api('quit_app')" data-i18n="btn_quit">Выход</button>
@@ -641,14 +637,6 @@ function openStrategies(byScore=false){
   document.getElementById('stratq').focus();
 }
 async function setCompact(v){ await api('set_compact', v); poll(); }
-async function setChannel(c){ await api('set_setting', 'update_channel', c); poll(); }
-
-
-async function doRollback(){
-  if(!confirm(T('confirm_rollback'))) return;
-  const r = await api('rollback_update');
-  if(r && !r.ok) toast(T('rollback_fail'));
-}
 function openDiscordId(){
   const inp = document.getElementById('discordid');
   inp.value = (S.discord && S.discord.client_id_set) ? '' : '';
@@ -935,10 +923,6 @@ async function refreshState(){
     idle.value = s.idle_hide_min || 0;
     idle.onchange = async ()=>{ await api('set_setting', 'idle_hide_min', idle.value); poll(); };
   }
-  const ch = s.update_channel || 'stable';
-  document.getElementById('ch-stable').classList.toggle('on', ch === 'stable');
-  document.getElementById('ch-beta').classList.toggle('on', ch === 'beta');
-  document.getElementById('rollbackbtn').style.display = s.rollback_available ? '' : 'none';
   setTheme(s.settings.theme === 'Custom' && s.settings.theme_custom
     ? s.settings.theme_custom : (s.themes[s.settings.theme] || '#00ff88'));
   const ap = document.getElementById('accentpick');

@@ -294,7 +294,7 @@ def test_ci_update_manifest(tmp_path, monkeypatch):
 
 
 def test_install_mode_helpers():
-    assert app.installed_components() in ("web", "tk")
+    assert app.installed_exe_path().endswith(os.path.join("ZapretLauncher", "Zapret.exe"))
     assert isinstance(app.recorded_install_mode(), dict)
     assert app.record_install_mode() == {}  # не frozen -> ничего не пишем
     assert app.installed_exe_path("ZapretWeb.exe").endswith(os.path.join("ZapretLauncher", "ZapretWeb.exe"))
@@ -368,3 +368,20 @@ def test_is_strategy_bat():
     assert not app.is_strategy_bat("SERVICE.BAT")
     assert not app.is_strategy_bat("readme.txt")
     assert not app.is_strategy_bat("service.bat.json")
+
+
+def test_single_setup_payload_and_version():
+    from pathlib import Path
+    script = (Path(ROOT) / "installer" / "zapret_launcher.iss").read_text("utf-8-sig")
+    assert f'#define AppVersion "{app.CURRENT_VERSION}"' in script
+    assert script.count("Source: ") == 1
+    assert r'..\dist\Zapret.exe' in script
+    assert "--install-service" not in script
+    assert "[Components]" not in script
+
+
+def test_setup_restart_without_legacy_ui(monkeypatch):
+    calls = []
+    monkeypatch.setattr(app.subprocess, "Popen", lambda args, **kw: calls.append(args))
+    assert app.launch_installer_and_restart("My Setup.exe")
+    assert calls == [["My Setup.exe", "/SILENT", "/NORESTART", "/CLOSEAPPLICATIONS", "/RELAUNCH=1"]]
