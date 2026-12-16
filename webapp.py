@@ -1284,12 +1284,11 @@ class Api:
 
     # ---------- tray (C8 + C6) ----------
     def _tray_icon_image(self):
-        colors = {"ON": (0, 255, 136), "BUSY": (255, 153, 0), "OFF": (90, 101, 145)}
-        color = colors.get(self.status, (90, 101, 145))
-        img = core.Image.new("RGBA", (64, 64), (0, 0, 0, 0))
-        draw = core.ImageDraw.Draw(img)
-        draw.ellipse(
-            [4, 4, 60, 60], fill=color + (255,), outline=(20, 20, 40, 255), width=3
+        with core.Image.open(core.resource_path("icon.ico")) as icon:
+            img = icon.ico.getimage((32, 32)).convert("RGBA")
+        color = {"ON": "#36ef9b", "BUSY": "#ffbd4a"}.get(self.status, "#94a4bd")
+        core.ImageDraw.Draw(img).ellipse(
+            (19, 19, 31, 31), fill=color, outline="#071427", width=2
         )
         return img
 
@@ -1350,7 +1349,7 @@ class Api:
     def setup_tray(self):
         try:
             self.tray = core.pystray.Icon(
-                "ZapretWeb", self._tray_icon_image(), "ZapretLauncher Web"
+                "ZapretLauncher", self._tray_icon_image(), "ZapretLauncher"
             )
             self._refresh_tray()
             threading.Thread(target=self.tray.run, daemon=True).start()
@@ -1561,7 +1560,7 @@ def main():
     if api.start_minimized and api.tray:
         api.window.events.shown += lambda: api.window.minimize()
     try:
-        webview.start(gui="edgechromium")
+        webview.start(gui="edgechromium", icon=core.resource_path("icon.ico"))
     finally:
         api._shutdown()
     return 0

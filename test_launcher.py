@@ -91,6 +91,19 @@ class LauncherTests(unittest.TestCase):
         with patch.object(self.api.backend, "start", return_value=False):
             self._finish_scan("failed")
 
+    def test_launcher_icon_and_tray_status(self):
+        with launcher.Image.open(launcher.resource_path("icon.ico")) as icon:
+            for size in (16, 20, 24, 32, 40, 48, 64, 96, 128, 256):
+                self.assertIn((size, size), icon.ico.sizes())
+        colors = set()
+        for state in ("ON", "BUSY", "OFF"):
+            with patch.object(self.api, "status", state):
+                tray = self.api._tray_icon_image()
+                self.assertEqual(tray.size, (32, 32))
+                self.assertEqual(tray.getpixel((0, 0))[3], 0)
+                colors.add(tray.getpixel((25, 25)))
+        self.assertEqual(len(colors), 3)
+
     def test_cycle(self):
         for i in range(50):
             self.assertTrue(self.api.toggle()["ok"])
