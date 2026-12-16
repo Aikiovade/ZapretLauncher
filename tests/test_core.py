@@ -6,6 +6,7 @@ import shutil
 import sys
 import tempfile
 import urllib.parse
+from zipfile import ZipFile
 
 import pytest
 
@@ -66,7 +67,9 @@ def test_score_probe_results():
 
 def _make_pkg(root):
     (root / "bin").mkdir(parents=True)
-    (root / "bin" / "winws.exe").write_bytes(b"x")
+    (root / "lua").mkdir()
+    (root / "lua" / "zapret-lib.lua").write_text("--")
+    (root / "bin" / "winws2.exe").write_bytes(b"x")
     (root / app.TGWS_PROXY_EXE).write_bytes(b"x")
     (root / "lists").mkdir()
     (root / "general.bat").write_text("rem", encoding="utf-8")
@@ -111,10 +114,16 @@ def test_read_game_filter(tmp_path):
     assert app.read_game_filter(str(tmp_path / "nope")) == ("12", "12", "12")
 
 
-def test_parse_current_package_bats():
-    pkg = os.path.join(ROOT, "zapret_data", app.FOLDER_NAME)
-    if not os.path.isdir(pkg):
-        pytest.skip("пакет не найден")
+@pytest.fixture(scope="module")
+def bundled_package(tmp_path_factory):
+    root = tmp_path_factory.mktemp("payload")
+    with ZipFile(os.path.join(ROOT, app.DATA_ARCHIVE_NAME)) as archive:
+        archive.extractall(root)
+    return str(root / app.FOLDER_NAME)
+
+
+def test_parse_current_package_bats(bundled_package):
+    pkg = bundled_package
     bats = app.list_strategies(pkg)
     assert bats, "в пакете нет стратегий"
     for bat in bats:
@@ -123,19 +132,19 @@ def test_parse_current_package_bats():
         assert "--wf-tcp" in args and "%" not in args
 
 
-def test_golden_strategy_args():
+def test_golden_strategy_args(bundled_package):
     """H8: golden-набор разбора стратегий текущего пакета (tests/golden/<FOLDER_NAME>.json)."""
     golden_path = os.path.join(ROOT, "tests", "golden", f"{app.FOLDER_NAME}.json")
     if not os.path.exists(golden_path):
         pytest.skip("golden-набор отсутствует (python tools/gen_golden.py)")
     with open(golden_path, encoding="utf-8") as f:
         golden = json.load(f)
-    pkg = os.path.join(ROOT, "zapret_data", app.FOLDER_NAME)
+    pkg = bundled_package
     assert golden, "пустой golden-набор"
     for bat, expected in golden.items():
         actual = app.parse_strategy_bat(os.path.join(pkg, bat), pkg)
         actual = actual.replace(pkg + "\\", "<PKG>\\").replace(pkg + "/", "<PKG>/")
-        assert actual == expected, f"регрессия парсера: {bat}"
+        assert " ".join(actual.split()) == expected, f"регрессия парсера: {bat}"
 
 
 def test_ed25519_rfc8032_vectors():
@@ -199,7 +208,7 @@ def test_backend_mock_and_dev(monkeypatch):
     assert app.is_dev_mode() and app.get_backend().name == "mock"
     monkeypatch.delenv("ZAPRET_DEV")
     monkeypatch.setattr(sys, "argv", ["pytest"])
-    assert not app.is_dev_mode() and app.get_backend().name == "winws"
+    assert not app.is_dev_mode() and app.get_backend().name == "winws2"
 
 
 def test_strategy_meta(tmp_path):

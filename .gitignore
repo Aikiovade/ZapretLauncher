@@ -14,3 +14,6 @@ pip-audit.json
 keys.json
 *.key.json
 *.spec.bak
+.pytest_cache/
+rust-launcher/target/
+/zapret_data/

@@ -1,16 +1,15 @@
 # -*- mode: python ; coding: utf-8 -*-
 
-
 a = Analysis(
-    ['zapret_new_win.py'],
+    ['webapp.py'],
     pathex=[],
     binaries=[],
-    datas=[('zapret_data.zip', '.'), ('icon.ico', '.'), ('sounds', 'sounds')],
-    hiddenimports=['pypresence'],
+    datas=[('zapret_data.zip', '.'), ('icon.ico', '.'), ('sounds', 'sounds'), ('webui', 'webui')],
+    hiddenimports=['webview.platforms.edgechromium', 'webview.platforms.winforms', 'clr_loader', 'pythonnet', 'pypresence'],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=['numpy', 'numpy.libs', 'yaml', 'PIL.AvifImagePlugin'],
+    excludes=['tkinter','customtkinter','PyQt5','PyQt6','PySide6','gi','numpy', 'numpy.libs', 'yaml', 'PIL.AvifImagePlugin'],
     noarchive=False,
     optimize=0,
 )
@@ -35,6 +34,6 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    uac_admin=True,
+    uac_admin=False,
     icon=['icon.ico'],
 )

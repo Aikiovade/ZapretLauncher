@@ -21,17 +21,8 @@
   #sub{color:var(--muted); font-size:12px}
   #gear{cursor:pointer; font-size:22px; color:var(--muted)}
   #gear:hover{color:var(--accent)}
-  #ver{position:absolute; left:0; bottom:-16px; font-size:11px; color:var(--muted); cursor:pointer}
+
   main{flex:1; display:flex; align-items:center; justify-content:center; position:relative}
-  #circle{
-    width:300px; height:300px; border-radius:50%; border:4px solid var(--line);
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
-    cursor:pointer; transition:border-color .25s, box-shadow .25s; background:radial-gradient(circle at 50% 45%, #10132c 0%, var(--bg) 70%);
-  }
-  #circle.on{border-color:var(--accent); box-shadow:0 0 45px -8px var(--accent)}
-  #circle.busy{opacity:.7}
-  #timer{font-family:Consolas,monospace; font-size:34px; font-weight:700}
-  #action{font-size:30px; font-weight:800; letter-spacing:1px}
   #strat{font-family:Consolas,monospace; font-size:12px; color:var(--muted)}
   #stratctrl{margin-top:10px; display:flex; gap:8px; align-items:center}
   button.chip{
@@ -39,21 +30,16 @@
     border-radius:8px; padding:6px 12px; cursor:pointer; font-size:12px;
   }
   button.chip:hover{border-color:var(--accent); color:var(--accent)}
-  #hud{display:flex; gap:8px; justify-content:center; flex-wrap:wrap}
-  .hudchip{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:5px 10px;
-    font-family:Consolas,monospace; font-size:12px; color:var(--muted)}
-  .hudchip b{color:var(--text); font-weight:600}
-  .hudchip.ok b{color:var(--accent)} .hudchip.fail b{color:#ff5050}
   #testbar{display:none; margin-top:10px; text-align:center; font-family:Consolas,monospace; font-size:12px; color:#ff9900}
   #upd{display:none; margin-top:10px; text-align:center}
   #upd button{background:#143524; border-color:var(--accent); color:var(--accent)}
   /* drawer */
   #overlay{position:fixed; inset:0; background:rgba(0,0,0,.45); display:none}
   #drawer{
-    position:fixed; top:0; right:-300px; width:290px; height:100%; background:var(--panel);
-    border-left:1px solid var(--line); padding:18px; overflow-y:auto; transition:right .22s;
+    position:fixed; top:0; right:0; transform:translateX(102%); width:min(364px,94vw); height:100%; background:var(--panel);
+    border-left:1px solid var(--line); padding:18px; overflow-y:auto; transition:transform .32s cubic-bezier(.2,.8,.2,1);
   }
-  #drawer.open{right:0} #overlay.open{display:block}
+  #drawer.open{transform:translateX(0)} #overlay.open{display:block}
   .row{display:flex; justify-content:space-between; align-items:center; margin:10px 0; font-size:13px}
   .tgl{width:42px; height:22px; background:var(--panel2); border:1px solid var(--line); border-radius:12px;
     position:relative; cursor:pointer; transition:border-color .2s}
@@ -62,7 +48,7 @@
   .tgl.on{border-color:var(--accent)} .tgl.on::after{left:22px; background:var(--accent)}
   .themes{display:flex; gap:10px; margin:12px 0; justify-content:center}
   .dot{width:22px; height:22px; border-radius:50%; cursor:pointer; border:2px solid transparent}
-  .dot.sel{border-color:#fff}
+  .dot.sel{outline:2px solid var(--text);outline-offset:3px}
   .btns{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px}
   h3{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin:14px 0 6px}
   /* modals */
@@ -98,12 +84,10 @@
   .sdots i{width:8px; height:8px; border-radius:50%; background:var(--accent); opacity:.35; animation:dot 1s infinite}
   .sdots i:nth-child(2){animation-delay:.15s} .sdots i:nth-child(3){animation-delay:.3s}
   @keyframes dot{0%,100%{opacity:.25; transform:translateY(0)} 50%{opacity:1; transform:translateY(-5px)}}
-  #circle.on{animation:pulse 2.6s ease-in-out infinite}
-  @keyframes pulse{0%,100%{box-shadow:0 0 45px -8px var(--accent)} 50%{box-shadow:0 0 72px -2px var(--accent)}}
+
   body.lowq .toast{animation:none}
-  body.mode-simple .adv{display:none}
+
   body.lowq #circle{transition:none}
-  #spark{background:var(--panel); border:1px solid var(--line); border-radius:8px}
   body.compact #app{padding:6px}
   body.compact header, body.compact #hud, body.compact #stratctrl,
   body.compact #testbar, body.compact #upd{display:none}
@@ -113,6 +97,160 @@
   body.compact #action{font-size:18px}
   body.compact #statusline{font-size:10px}
   button.chip.on{border-color:var(--accent); color:var(--accent)}
+  :root{--bg:#0b0f1c;--panel:#11182a;--panel2:#1a2539;--line:#2a3952;--muted:#9aabc6}
+  #app{padding:26px 30px;background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 64%),radial-gradient(ellipse at 0% 5%,#6689ff14,transparent 58%)}
+  #gear{width:44px;height:44px;border-radius:15px;background:var(--panel2);border:1px solid var(--line);transition:transform .32s,color .2s}
+
+  h1{font-size:23px;letter-spacing:1.6px}
+  #sub{font-size:13px;margin-top:3px}
+
+  main>div{display:flex;flex-direction:column;align-items:center;max-width:100%}
+  #action{font-size:clamp(22px,4vh,29px);letter-spacing:-.7px;font-weight:600}
+  #timer{font:600 24px Consolas}
+  #waves{position:absolute;inset:calc(50% - 205px) -30px auto;width:calc(100% + 60px);height:310px;stroke:var(--accent);stroke-width:.7;opacity:.13;fill:none;pointer-events:none}
+  main>div{position:relative}
+  #circle{box-shadow:0 12px 40px #0002,inset 0 1px 14px color-mix(in srgb,var(--accent) 7%,transparent)}
+  #gear{display:grid;place-items:center;border:1px solid var(--line);background:var(--panel)}
+  #gear:hover{background:var(--panel2)}
+  #sub{letter-spacing:.4px}
+  #stratctrl{margin-top:56px;padding:15px 19px;min-width:min(310px,80vw);max-width:84vw;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:16px;gap:12px;cursor:pointer;font-size:14px;transition:border-color .2s,transform .2s}
+  #stratctrl:active{transform:scale(.98)}
+  #stratctrl:hover{border-color:var(--accent)}
+  #stratctrl svg:first-child{color:var(--accent)}
+  #strat{margin-left:auto;max-width:36vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 14px "Segoe UI";color:var(--text)}
+  #hud{border-top:1px solid var(--line);padding-top:17px;display:flex;align-items:center;gap:18px;color:var(--muted);font-size:13px}
+  #hud button{background:none;color:inherit;border:0;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;padding:4px 0}
+  #hud button:hover,#hud button.active{color:var(--accent)}
+  #hud button.active i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  #ping{margin-left:auto;font-variant-numeric:tabular-nums}
+  #ping:not(:empty)::before{content:'▂▄▆';letter-spacing:1px;font-size:10px;margin-right:7px;color:var(--accent)}
+  #drawer{padding:20px 24px}
+  #drawer>h3{font-size:21px;color:var(--text);text-transform:none;letter-spacing:0;margin:0 0 20px}
+  #drawer>.row,details .row{margin:0;min-height:44px;font-size:14px}
+  #drawer details{border-top:1px solid var(--line)}
+  #drawer details:first-of-type{margin-top:16px}
+  #drawer details:last-of-type{border-bottom:1px solid var(--line);margin-bottom:10px}
+  summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:16px 0;font-size:14px;font-weight:600}
+  summary::after{content:'›';font-size:20px;color:var(--muted);transition:transform .2s}
+  details[open] summary::after{transform:rotate(90deg)}
+  details[open]{padding-bottom:14px}
+  #drawer .tgl.on{background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
+  #drawer .btns button{min-height:41px;font-size:13px}
+  #drawer .row input{max-width:45%}
+  #drawer .row #hotkey{width:105px!important}
+  #drawer details .row{padding-block:5px}
+  #drawer details .row>span:first-child{max-width:225px}
+  .closeCard{float:right;cursor:pointer;color:var(--text);background:transparent;font-size:22px;border:none;line-height:16px}
+  #testbar{max-width:80vw;overflow-wrap:anywhere}
+  #stratlist .strat{padding:12px 10px;font:14px "Segoe UI";cursor:pointer}
+  body.compact #waves{display:none}
+  body.light #stratctrl svg:first-child,body.light .power,body.light h1 span{color:color-mix(in srgb,var(--accent) 48%,#112036)}
+  button.chip{background:var(--panel2);padding:9px 12px;border-radius:10px;transition:transform .2s,border-color .18s}
+  button.chip:active{transform:scale(.95)}
+  .row{margin:14px 0;gap:8px;flex-wrap:wrap}
+  .tgl{flex-shrink:0}
+  .modal.open .card{animation:appear .24s ease-out}
+  .card{border-radius:20px;padding:22px}
+  #drawer{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  body.compact .power,body.compact #circle::after,body.compact #circle::before{display:none}
+  body.compact #circle{height:86px;width:210px;border-radius:18px}
+  body.lowq #circle::before{animation:none}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  @keyframes appear{from{transform:translateY(12px);opacity:0}}
+  @media(max-height:630px){#app{padding:12px 18px}.power{width:32px}#stratctrl{margin-top:30px}}
+  @media(prefers-reduced-motion:reduce){* ,*::after,*::before{animation:none!important;transition:none!important}}
+  #overlay{z-index:2;backdrop-filter:blur(5px)}
+  #drawer{z-index:3}
+  .modal{z-index:4}
+  #drawerClose{position:absolute;top:15px;right:16px;font-size:19px;color:var(--text);background:var(--panel2);width:32px;height:32px;border:0;border-radius:10px;cursor:pointer}
+  .card{scrollbar-color:var(--line) transparent;scrollbar-width:thin}
+  :root{--panel:#101c30;--panel2:#1a2a41;--line:#24364e;--bg:#080f1d;--muted:#a1b5cb}
+  #app{background:radial-gradient(ellipse at 50% 34%,#29486d80,transparent 65%)}
+  h1{display:flex;align-items:center;font-size:26px;font-weight:650;letter-spacing:-.7px;gap:11px}
+  h1 svg{color:var(--accent)}
+  #sub{margin:-1px 0 0 44px;font-size:12px}
+  #gear{border-radius:50%;background:#a6c8ee0c}
+  #vista{position:absolute;pointer-events:none;top:calc(50% - 255px);width:calc(100% + 60px);height:440px;color:var(--accent);opacity:.94}
+  .light #vista{opacity:.42}
+  #vista{mask-image:linear-gradient(transparent,black 25%,black 68%,transparent 93%)}
+  #glints{animation:shimmer 5s ease-in-out infinite alternate}
+  @keyframes shimmer{from{opacity:.38}to{opacity:.98}}
+  #stratctrl{width:min(390px,85vw);max-width:85vw;margin:0;padding:0 20px;height:58px;background:var(--panel);display:flex;align-items:center;gap:13px;border:1px solid var(--line);font-size:14px;color:var(--text);cursor:pointer}
+  #stratctrl{margin-top:clamp(46px,10vh,84px);border-radius:19px}
+  #stratctrl:hover{background:var(--panel2)}
+  #strat{color:var(--muted)}
+  #hud{border:0;padding-top:0}
+  #stratmodal{backdrop-filter:blur(8px)}
+  #stratmodal .card{width:510px;max-width:96vw;height:92vh;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;padding:18px}
+  #stratmodal h3{margin:0 0 15px;color:var(--text);letter-spacing:0;font-size:20px;text-transform:none}
+  #favstar{border:0;background:none;font-size:19px}
+  #scanBox{background:var(--panel2);padding:12px 14px;border-radius:14px}
+  .scanHeading,#filters{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:14px}
+  #scanButton{color:var(--bg);background:var(--accent);font-weight:600;white-space:nowrap}
+  #scanNote{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.55}
+  #scanProgress{width:100%;height:6px;accent-color:var(--accent)}
+  #filters{margin:14px 0}
+  #filters .chip{padding:8px;white-space:nowrap}
+  #stratq{flex:1;min-width:0;background:var(--bg);color:var(--text);padding:9px 10px;border:1px solid var(--line);border-radius:10px}
+  #stratlist{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;scrollbar-gutter:stable;padding:2px}
+  #stratlist .strat,#legend{display:grid;grid-template-columns: minmax(0,1fr) repeat(4,14%);align-items:center;text-align:center;padding:11px 6px;font-size:12px;font-variant-numeric:tabular-nums}
+  #legend{font-size:10px;color:var(--muted);margin-right:12px;padding-top:0}
+  #stratlist .strat{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--muted);min-height:44px}
+  #stratlist .strat:hover,#stratlist .sel{background:var(--panel2)}
+  #stratlist .strat span:first-child,#legend span:first-child{text-align:left}
+  #stratlist .strat span:first-child{color:var(--text);font-weight:600;overflow-wrap:anywhere}
+  #stratlist .strat:disabled{cursor:default}
+  .pass{color:var(--accent)}.miss{color:#ff997e}
+  .light .pass,.light .power{color:#087767}
+  .light #scanButton{color:#091729}
+  .strat small{display:block;color:var(--muted);font-weight:400}
+  body.compact #vista{display:none}
+  @media(max-height:630px){#stratctrl{height:44px}#vista{height:330px;top:calc(50% - 189px)}#stratmodal .card{padding:12px}}
+  @media(max-width:440px){#stratmodal .card{padding:12px}#legend{font-size:9px}}
+
+  #splash:not(.playing) *{animation-play-state:paused!important}
+  #splash .slogo{color:#f0f7ff;animation-duration:1.05s}
+  #splash .ssub{color:#afc2d5;animation-delay:.38s}
+
+  #circle{
+    --glow:color-mix(in srgb,var(--accent) 72%,#b5ebff);
+    --size:clamp(184px,31vh,248px);
+    position:relative;isolation:isolate;width:var(--size);height:var(--size);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    color:#f3faff;cursor:pointer;border-radius:50%;border:1px solid #b5dbff55;
+    background:conic-gradient(from 25deg,#162d45,#577489 13%,#0a1a2c 26%,#253c51 39%,#8daabd 49%,#102136 60%,#324761 78%,#a7c7da 88%,#162d45);
+    box-shadow:0 18px 34px #020d2099,0 0 52px color-mix(in srgb,var(--glow) 18%,transparent),inset 0 0 0 3px #ffffff12;
+    transition:transform .28s,box-shadow .55s}
+  #circle>*{pointer-events:none}
+  #circle::before,#circle::after{content:"";position:absolute;border-radius:inherit;pointer-events:none;z-index:-1}
+  #circle::before{inset:4px;background:#081527;box-shadow:inset 0 2px 6px #000b,0 1px 1px #e0f6ff77}
+  #circle::after{inset:9%;border:1px solid #d5faff66;
+    background:radial-gradient(ellipse 75% 48% at var(--x,38%) var(--y,0%),#d3efff40,transparent),
+    radial-gradient(ellipse at 50% 117%,color-mix(in srgb,var(--glow) 43%,transparent),transparent 50%),
+    linear-gradient(160deg,#25415a,#101f35 55%,#0d2136);
+    box-shadow:inset 0 2px 2px #fff4,inset 0 -4px 8px #030e2199,0 4px 9px #000a;
+    transition:box-shadow .45s}
+  #circle:hover{transform:translateY(-3px)}
+  #circle:active{transform:translateY(2px) scale(.972);transition-duration:.1s}
+  #circle:focus-visible{outline:2px solid var(--glow);outline-offset:10px}
+  #circle.on{box-shadow:0 16px 38px #03102288,0 0 65px color-mix(in srgb,var(--glow) 45%,transparent)}
+  #circle.on::after{box-shadow:inset 0 0 42px color-mix(in srgb,var(--glow) 45%,transparent),0 0 12px var(--glow)}
+  .bezel{position:absolute;inset:-6%;width:112%;height:112%;overflow:visible;color:var(--glow)}
+  .charge{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .85s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 0 3px currentColor)}
+  .on .charge{stroke-dashoffset:0}
+  .busy .charge{stroke-dashoffset:78;transform-origin:center;animation:dialSpin 1.05s linear infinite}
+  @keyframes dialSpin{to{transform:rotate(360deg)}}
+  #circle .power{width:24%;color:var(--glow);filter:drop-shadow(0 0 8px color-mix(in srgb,currentColor 54%,transparent));transition:transform .4s}
+  #circle:hover .power{transform:scale(1.09)}
+  .power path,.power rect{transform-origin:center;transition:opacity .3s,transform .45s}
+  #circle:not(.on) .power rect,#circle.on .power path{opacity:0;transform:scale(.4) rotate(-45deg)}
+  #circle #action{font:600 clamp(17px,2.85vh,23px) 'Segoe UI';letter-spacing:-.4px}
+  #circle #statusline,#circle #timer{font:500 12px 'Segoe UI';letter-spacing:.35px;color:#bed3e5!important}
+  #circle #timer{order:3;color:var(--glow)!important;font:600 15px Consolas;letter-spacing:1px}
+  #circle.on #statusline{display:none}
+  body.compact #circle{border-radius:24px;background:linear-gradient(145deg,#244561,#0c192c);border-color:var(--glow)}
+  body.compact .bezel,body.compact #circle::before,body.compact #circle::after{display:none}
+  body.lowq .charge{filter:none}
 </style>
 </head>
 <body>
@@ -128,75 +266,79 @@
 <div id="app">
   <header>
     <div>
-      <h1>ZA<span>PRET</span></h1>
-      <div id="sub" data-i18n="app_sub">DPI bypass launcher</div>
-      <div id="ver"></div>
+      <h1><svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M7 3h23L16 17h-7l9-9H2zM25 29H2l14-14h7l-9 9h16z"/></svg>Zapret</h1>
+      <div id="sub">by Aikio</div>
     </div>
-    <div id="gear" data-i18n-title="gear_title" title="Настройки">&#9881;</div>
+    <button id="gear" data-i18n-title="gear_title" title="Настройки"><svg viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button>
   </header>
 
   <main>
+    <svg id="vista" viewBox="0 0 540 440" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="sky"><stop stop-color="currentColor" stop-opacity=".85"/><stop offset=".54" stop-color="#557bb1" stop-opacity=".39"/><stop offset="1" stop-color="#233864" stop-opacity="0"/></radialGradient>
+        <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#32869a" stop-opacity=".48"/><stop offset=".7" stop-color="#0b1325" stop-opacity=".1"/><stop offset="1" stop-opacity="0"/></linearGradient>
+        <linearGradient id="peak" x2=".12" y2="1"><stop stop-color="#283e61"/><stop offset="1" stop-color="#0c172e"/></linearGradient>
+        <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#102035"/><stop offset="1" stop-color="#080f1d"/></linearGradient>
+        <path id="pine" d="M0 0l-2 9 1.4-1 -3 8 2-1 -3 7 3-1 -4 9H5L2 21l3 1 -3-8 2 2 -3-8 1 1z"/>
+      </defs>
+      <ellipse cx="270" cy="264" rx="395" ry="225" fill="url(#sky)"/>
+      <g fill="#4a7197"><path d="M0 180l37 28 26-9 13 14 25-8 36 28 17-11 38 18 29-20 120 2 37 8 60-47 26 13 29-21 47 35v95H0Z"/></g>
+      <path fill="#2c5077" d="M0 239l63-14 40 14 22-13 43 23 48-21 80 37 70-12 30-22 26 5 31-20 13 3 39-35 45 12v106H0Z"/>
+      <path fill="url(#peak)" d="M0 172l29 14 19 24 20 5 9 14 12-1 35 33 21-7 54 28 38 16H0ZM540 211l-25 7-14 13-27 4-28 17-17-1-42 25-75 24h228Z"/>
+      <path fill="url(#lake)" d="M0 294h540v145H0z"/>
+      <g id="glints" stroke="currentColor" stroke-linecap="round"></g>
+      <g fill="url(#mist)"><path d="M0 244Q65 260 107 291T186 316L0 337ZM540 229Q510 244 481 263T380 305L540 323Z"/></g>
+      <g id="pines" fill="#0b172a"></g>
+      <path fill="#080f1d" d="M0 290l57 24 41 9 10 5 47 7-22 7 75 13L0 405ZM540 283l-55 20-33 10-56 12 23 7-70 13 191 52Z"/>
+    </svg>
     <div style="text-align:center">
-      <div id="circle" onclick="toggle()" data-i18n-title="tip_toggle">
+      <div id="circle" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle()}" onclick="toggle()">
+        <svg class="bezel" viewBox="0 0 280 280" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="140" cy="140" r="135" opacity=".36" stroke-dasharray="1 6.069"/>
+          <circle cx="140" cy="140" r="134" pathLength="360" stroke-width="2" stroke-dasharray="16 14" transform="rotate(-8 140 140)" opacity=".78"/>
+          <circle cx="140" cy="140" r="113" pathLength="120" stroke-width="5" stroke-dasharray=".23 .77" opacity=".46"/>
+          <circle cx="140" cy="140" r="114" pathLength="12" stroke-width="8" stroke-dasharray=".032 .968"/>
+          <g transform="rotate(-90 140 140)">
+            <circle cx="140" cy="140" r="105" opacity=".29"/>
+            <circle class="charge" cx="140" cy="140" r="105" pathLength="100" stroke-width="3"/>
+          </g>
+        </svg>
+        <svg class="power" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M32 6V30 M18 14a23 23 0 1 0 28 0"/>
+          <rect x="14" y="14" width="36" height="36" rx="11" fill="currentColor" fill-opacity=".18"/>
+        </svg>
         <div id="timer" style="display:none">00:00:00</div>
         <div id="action">START</div>
         <div id="statusline" style="font-size:12px;color:var(--muted)">ГОТОВ</div>
       </div>
-      <div id="stratctrl">
-        <button class="chip" onclick="openStrategies()" data-i18n="btn_strategy" data-i18n-title="tip_strategy">Стратегия</button>
-        <span id="strat">general (ALT).bat</span>
-      </div>
-      <div id="testbar"></div>
+      <button id="stratctrl" onclick="openStrategies()">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+        <span data-i18n="btn_strategy">Стратегия</span><strong id="strat">ALT</strong>
+        <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M3 6l5 5 5-5"/></svg>
+      </button>
       <div id="upd"><button class="chip" onclick="doUpdate()" data-i18n="btn_update_install">Установить обновление</button></div>
     </div>
   </main>
 
-  <div id="hud">
-    <div class="hudchip" id="cpu">CPU <b>0%</b></div>
-    <div class="hudchip" id="ram">RAM <b>0%</b></div>
-    <div class="hudchip" id="ping">PING <b>---</b></div>
-    <div class="hudchip" id="bypass">BYPASS <b>---</b></div>
-    <div class="hudchip" id="srv">SRV <b>--</b></div>
-    <canvas id="spark" width="180" height="40" data-i18n-title="spark_title" title="CPU (зелёный) и RAM (синий) за последнюю минуту"></canvas>
-  </div>
+  <footer id="hud">
+    <button onclick="openProxy()" id="telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3 2 10.4q-1 .6.2 1.1L7 13l11-7-8.5 8.6 7.6 5.7q1.15.6 1.5-.9L22 4q.2-1.6-1-1z"/></svg>Telegram <i></i></button>
+    <span id="ping"></span><button id="ver"></button>
+  </footer>
 </div>
 <div id="toasts"></div>
 
 <div id="overlay" onclick="closeDrawer()"></div>
-<div id="drawer">
+<div id="drawer"><button id="drawerClose" onclick="closeDrawer()" aria-label="Закрыть">×</button>
   <h3 data-i18n="settings_title">Настройки</h3>
   <div class="row"><span data-i18n="auto_run">Автозапуск</span><div class="tgl" id="t-autorun" onclick="tgl('autorun',this)"></div></div>
-  <div class="row"><span data-i18n="notifications">Уведомления</span><div class="tgl" id="t-notifications" onclick="tgl('notifications',this)"></div></div>
-  <div class="row"><span data-i18n="auto_restart_lbl">Авто-рестарт</span><div class="tgl" id="t-auto_restart" onclick="tgl('auto_restart',this)"></div></div>
-  <div class="row"><span data-i18n="minimal_mode">Минимализм</span><div class="tgl" id="t-minimal" onclick="tgl('minimal',this)"></div></div>
-  <div class="row"><span data-i18n="snow_fx">Эффекты</span><div class="tgl" id="t-snow" onclick="tgl('snow',this)"></div></div>
   <div class="row"><span data-i18n="start_min">Тихий старт</span><div class="tgl" id="t-minimized" onclick="tgl('minimized',this)"></div></div>
-  <div class="row"><span><span data-i18n="lang_label">Язык</span> <b id="langcode" style="color:var(--muted)">RU</b></span><div class="tgl" id="t-lang" onclick="tgl('lang',this)"></div></div>
-  <div class="row"><span data-i18n="update_channel_lbl">Канал обновлений</span><span>
-    <button class="chip" id="ch-stable" onclick="setChannel('stable')">stable</button>
-    <button class="chip" id="ch-beta" onclick="setChannel('beta')">beta</button></span></div>
-  <div class="row" style="flex-wrap:wrap;gap:6px"><span data-i18n="quality_lbl">Качество</span>
-    <span style="display:flex;gap:4px;flex-wrap:wrap">
-      <button class="chip" id="q-auto" onclick="setQuality('auto')" data-i18n="quality_auto">Авто</button>
-      <button class="chip" id="q-low" onclick="setQuality('low')" data-i18n="quality_low">Низкое</button>
-      <button class="chip" id="q-medium" onclick="setQuality('medium')" data-i18n="quality_medium">Среднее</button>
-      <button class="chip" id="q-high" onclick="setQuality('high')" data-i18n="quality_high">Высокое</button>
-    </span></div>
-  <div class="row"><span data-i18n="mode_lbl">Режим интерфейса</span><span>
-    <button class="chip" id="m-simple" onclick="setMode('simple')" data-i18n="mode_simple">Простой</button>
-    <button class="chip" id="m-advanced" onclick="setMode('advanced')" data-i18n="mode_advanced">Обычный</button>
-    <button class="chip" id="m-expert" onclick="setMode('expert')" data-i18n="mode_expert">Эксперт</button></span></div>
-  <div class="row"><span data-i18n="battery_lbl">Режим батареи</span><div class="tgl" id="t-battery_saver" onclick="tgl('battery_saver',this)"></div></div>
-  <div class="row"><span data-i18n="gaming_lbl">Гейминг-режим</span><div class="tgl" id="t-gaming_mode" onclick="tgl('gaming_mode',this)"></div></div>
-  <div class="row"><span data-i18n="auto_rotate_lbl">Авто-ротация при деградации</span><div class="tgl" id="t-auto_rotate" onclick="tgl('auto_rotate',this)"></div></div>
-  <div class="row"><span data-i18n="discord_rpc_lbl">Discord статус</span><div class="tgl" id="t-discord_rpc" onclick="tgl('discord_rpc',this)"></div></div>
-  <div class="row"><span data-i18n="intro_lbl">Анимация запуска</span><div class="tgl" id="t-intro" onclick="tgl('intro',this)"></div></div>
-  <div id="discordhint" style="font-size:11px;color:var(--muted);margin:-6px 0 8px 0"></div>
+  <div class="row"><span data-i18n="auto_restart_lbl">Авто-рестарт</span><div class="tgl" id="t-auto_restart" onclick="tgl('auto_restart',this)"></div></div>
+  <div class="row"><span data-i18n="notifications">Уведомления</span><div class="tgl" id="t-notifications" onclick="tgl('notifications',this)"></div></div>
+  <div class="row"><span data-i18n="sound">Звуки действий</span><div class="tgl" id="t-sound" onclick="tgl('sound',this)"></div></div>
+<details><summary data-ru="Оформление" data-en="Appearance">Оформление</summary>
   <div class="row"><span data-i18n="light_lbl">Светлая тема</span><div class="tgl" id="t-theme_mode" onclick="tgl('theme_mode',this)"></div></div>
-  <div class="row"><span data-i18n="idle_lbl">Скрывать при простое (мин)</span>
-    <input id="idlemin" type="number" min="0" max="240" style="width:70px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px"></div>
-  <div class="row"><span data-i18n="hotkey_lbl">Хоткей вкл/выкл</span>
-    <input id="hotkey" readonly style="width:130px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-family:Consolas,monospace;font-size:12px;text-align:center"></div>
+  <div class="row"><span data-i18n="snow_fx">Эффекты</span><div class="tgl" id="t-snow" onclick="tgl('snow',this)"></div></div>
+  <div class="row"><span data-i18n="intro_lbl">Анимация запуска</span><div class="tgl" id="t-intro" onclick="tgl('intro',this)"></div></div>
   <h3 data-i18n="theme">Тема</h3>
   <div class="themes" id="themes"></div>
   <div style="display:flex;justify-content:center;gap:8px;align-items:center;margin-bottom:6px">
@@ -204,36 +346,43 @@
     <input type="color" id="accentpick" title="Выбрать свой акцентный цвет"
       style="width:34px;height:24px;border:none;background:none;cursor:pointer">
   </div>
-  <div class="btns">
-    <button class="chip" onclick="openProxy()">TgProxy</button>
-    <button class="chip" onclick="api('open_logs')" data-i18n="logs">Логи</button>
-    <button class="chip" onclick="api('run_tests')" class="chip adv" data-i18n="btn_tests">Тесты</button>
-    <button class="chip" onclick="api('check_update')" class="chip adv" data-i18n="btn_update_check">Обновление</button>
-    <button class="chip" id="rollbackbtn" class="chip adv" style="display:none" onclick="doRollback()" data-i18n="btn_rollback">Откатиться</button>
-    <button class="chip" onclick="api('export_config')" class="chip adv" data-i18n="btn_export">Экспорт</button>
-    <button class="chip" onclick="api('import_config')" class="chip adv" data-i18n="btn_import">Импорт</button>
-    <button class="chip" onclick="updateZapret()" class="chip adv" data-i18n="btn_pkg">Пакет Flowseal</button>
-    <button class="chip" onclick="openLists()" class="chip adv" data-i18n="btn_lists">Списки</button>
-    <button class="chip" onclick="autoTest()" class="chip adv" data-i18n="btn_autotest">Авто-подбор</button>
-    <button class="chip" onclick="probeNow()" class="chip adv" data-i18n="btn_probe">Проверить</button>
-    <button class="chip" onclick="runSpeedtest()" class="chip adv" data-i18n="btn_speedtest">Speedtest</button>
-    <button class="chip" onclick="netProfile()" class="chip adv" data-i18n="net_profile">Профиль сети</button>
-    <button class="chip" onclick="showChangelog()" data-i18n="btn_changelog">Что нового</button>
-    <button class="chip" onclick="setCompact(true)" data-i18n="btn_compact">Мини-оверлей</button>
-    <button class="chip" onclick="api('report_problem')" data-i18n="btn_report">Сообщить о проблеме</button>
+</details>
+<details><summary data-ru="Дополнительно" data-en="Advanced">Дополнительно</summary>
+  <div class="row"><span data-i18n="hotkey_lbl">Хоткей вкл/выкл</span>
+    <input id="hotkey" readonly style="width:130px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-family:Consolas,monospace;font-size:12px;text-align:center"></div>
+  <div class="row"><span data-i18n="battery_lbl">Режим батареи</span><div class="tgl" id="t-battery_saver" onclick="tgl('battery_saver',this)"></div></div>
+  <div class="row"><span data-i18n="gaming_lbl">Гейминг-режим</span><div class="tgl" id="t-gaming_mode" onclick="tgl('gaming_mode',this)"></div></div>
+  <div class="row"><span data-i18n="auto_rotate_lbl">Авто-ротация при деградации</span><div class="tgl" id="t-auto_rotate" onclick="tgl('auto_rotate',this)"></div></div>
+  <div class="row"><span data-i18n="discord_rpc_lbl">Discord статус</span><div class="tgl" id="t-discord_rpc" onclick="tgl('discord_rpc',this)"></div></div>
+  <div id="discordhint" style="font-size:11px;color:var(--muted);margin:-6px 0 8px 0"></div>
+  <div class="row"><span data-i18n="idle_lbl">Скрывать при простое (мин)</span>
+    <input id="idlemin" type="number" min="0" max="240" style="width:70px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px"></div>
+  <div class="row"><span data-i18n="update_channel_lbl">Канал обновлений</span><span>
+    <button class="chip" id="ch-stable" onclick="setChannel('stable')">stable</button>
+    <button class="chip" id="ch-beta" onclick="setChannel('beta')">beta</button></span></div>
+<div class="btns">    <button class="chip" onclick="api('open_logs')" data-i18n="logs">Логи</button>
+    <button class="chip" onclick="openLists()" data-i18n="btn_lists">Списки</button>
+    <button class="chip" onclick="api('export_config')" data-i18n="btn_export">Экспорт</button>
+    <button class="chip" onclick="api('import_config')" data-i18n="btn_import">Импорт</button>
+    <button class="chip" onclick="updateZapret()" data-i18n="btn_pkg">Пакет Flowseal</button>
+    <button class="chip" id="rollbackbtn" style="display:none" onclick="doRollback()" data-i18n="btn_rollback">Откатиться</button>
+</div></details>
+<div class="row"><span data-i18n="lang_label">Язык</span><button class="chip" id="t-lang" onclick="tgl('lang',this)"><b id="langcode">RU</b> ⇄</button></div><div class="btns">    <button class="chip" onclick="checkVersion(this)" data-i18n="btn_update_check">Обновление</button>
     <button class="chip" onclick="api('quit_app')" data-i18n="btn_quit">Выход</button>
-  </div>
 </div>
-
-<div class="modal" id="stratmodal"><div class="card" style="width:420px">
-  <h3><span data-i18n="active_strategy">Активная стратегия</span> <span class="star" id="favstar" onclick="api('set_favorite')" style="cursor:pointer">&#9734;</span></h3>
-  <input id="stratq" placeholder="Поиск..."
-    style="width:100%;margin-bottom:8px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px">
-  <div style="display:flex;gap:8px;margin-bottom:8px">
-    <button class="chip" id="sortaz" onclick="setSort('az')" data-i18n="sort_az">A-Z</button>
-    <button class="chip" id="sortscore" onclick="setSort('score')" data-i18n="sort_score">По тестам</button>
-    <button class="chip" onclick="importBat()" class="chip adv" data-i18n="btn_import_bat">Импорт .bat</button>
+</div>
+<div class="modal" id="stratmodal"><div class="card">
+  <h3><span data-ru="Профили" data-en="Profiles">Профили</span> <button class="star" id="favstar" onclick="api('set_favorite')" data-i18n-title="active_strategy">☆</button></h3>
+  <div id="scanBox">
+    <div class="scanHeading"><b id="scanTitle">HTTPS</b><button class="chip" id="scanButton" onclick="autoTest()">Проверить все</button></div>
+    <div id="scanNote"></div><progress id="scanProgress" max="1" value="0" hidden></progress>
   </div>
+  <div id="filters"><input id="stratq" type="search" placeholder="Поиск">
+    <button class="chip" id="sortaz" onclick="setSort('az')">A–Z</button>
+    <button class="chip" id="sortscore" onclick="setSort('score')" data-i18n="sort_score">По тестам</button>
+    <button class="chip" onclick="importBat()" data-ru="Импорт" data-en="Import">Импорт</button>
+  </div>
+  <div id="legend"><span data-ru="Профиль" data-en="Profile">Профиль</span><span>YouTube</span><span>Discord</span><span>Telegram</span><span>Google</span></div>
   <div id="stratlist"></div>
 </div></div>
 
@@ -251,25 +400,6 @@
   </div>
 </div></div>
 
-<div class="modal" id="wizmodal"><div class="card" style="width:440px">
-  <h3 data-i18n="wiz_title">Первый запуск</h3>
-  <div id="wizbody" style="font-size:13px;line-height:1.5;margin:8px 0"></div>
-  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap">
-    <button class="chip" id="wiznext" onclick="wizNext()" data-i18n="wiz_next">Далее</button>
-    <button class="chip" id="wizmanual" style="display:none" onclick="wizManual()" data-i18n="wiz_open_strategies">Выбрать вручную</button>
-    <button class="chip adv" id="wizauto" style="display:none" onclick="wizAutoTest()" data-i18n="btn_autotest">Авто-подбор</button>
-    <button class="chip" onclick="closeModals()" data-i18n="btn_close">Закрыть</button>
-  </div>
-</div></div>
-
-<div class="modal" id="speedmodal"><div class="card" style="width:460px">
-  <h3 data-i18n="speedtest_title">Доступность и задержки</h3>
-  <div id="speedbody"></div>
-  <div style="display:flex;justify-content:flex-end;margin-top:10px">
-    <button class="chip" onclick="closeModals()" data-i18n="btn_close">Закрыть</button>
-  </div>
-</div></div>
-
 <div class="modal" id="proxymodal"><div class="card" style="width:440px">
   <h3>TgProxy</h3>
   <div class="row"><span data-i18n="proxy_status">Статус</span><b id="proxystat">OFF</b></div>
@@ -282,7 +412,7 @@
   <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end;flex-wrap:wrap">
     <button class="chip" onclick="copyProxyLink()" data-i18n="btn_copy">Копировать</button>
     <button class="chip" onclick="saveProxy()" data-i18n="btn_save">Сохранить</button>
-    <button class="chip" onclick="proxyToggle()" data-i18n="btn_start_stop">Старт/Стоп</button>
+    <button class="chip" id="proxySwitch" onclick="proxyToggle()">…</button>
     <button class="chip" onclick="closeModals()" data-i18n="btn_close">Закрыть</button>
   </div>
 </div></div>
@@ -298,6 +428,23 @@
 </div></div>
 
 <script>
+{
+ let seed=501;
+ const rnd=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+ function node(parent,kind,attrs){
+   const el=document.createElementNS('http://www.w3.org/2000/svg',kind);
+   for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+   document.getElementById(parent).appendChild(el);
+ }
+ for(let i=0;i<124;i++){
+   const y=rnd(),x=270+(rnd()-.5)*(65+270*y);
+   node('glints','path',{d:'M'+x+' '+(296+92*y)+'h'+(2+rnd()*24),opacity:(1-y)*rnd()*.66});
+ }
+ for(let i=0;i<185;i++){
+   const x=rnd()*128,h=(1-x/140)*rnd()*55+4,y=290+x*.34-h;
+   node('pines','use',{href:'#pine',transform:'translate('+(i%2?x:540-x)+' '+(y-(i%2?0:8))+') scale('+h/30+')'});
+ }
+}
 let S = {settings:{}}, LANG = '', SORT = 'az';
 let splashDone = false, bgOn = true, bgParticles = [];
 function hideSplash(){
@@ -307,33 +454,106 @@ function hideSplash(){
   if(el){ el.classList.add('hide'); setTimeout(()=>el.remove(), 600); }
 }
 document.getElementById('splash').addEventListener('click', hideSplash);
-setTimeout(hideSplash, 5000);
+function startIntro(){
+  if(window.introStarted||splashDone)return;
+  window.introStarted=true;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return hideSplash();
+  let last, stable=0;
+  function frame(now){
+    if(splashDone)return;
+    stable=!document.hidden && now-last<80 ? stable+1 : 0;
+    last=now;
+    if(stable<3)return requestAnimationFrame(frame);
+    const el=id('splash');
+    el.classList.add('playing');
+    const logo=el.querySelector('.slogo');
+    logo.addEventListener('animationend',()=>setTimeout(hideSplash,850),{once:true});
+    setTimeout(hideSplash,3100);
+  }
+  requestAnimationFrame(frame);
+}
+setTimeout(()=>{if(!splashDone)hideSplash()},12000);
 const bgCanvas = document.getElementById('bg'), bgCtx = bgCanvas.getContext('2d');
 function bgResize(){ bgCanvas.width = innerWidth; bgCanvas.height = innerHeight; }
 bgResize();
 addEventListener('resize', bgResize);
 function bgInit(n){
   bgParticles = Array.from({length:n}, ()=>({x:Math.random()*bgCanvas.width, y:Math.random()*bgCanvas.height,
-    r:1+Math.random()*2, v:.2+Math.random()*.7, a:.12+Math.random()*.35}));
+    r:.5+Math.random()*1.25, v:.2+Math.random()*.7, a:.12+Math.random()*.35}));
 }
 bgInit(45);
-function bgTick(){
-  requestAnimationFrame(bgTick);
-  if(!bgOn || document.hidden) return;
+let raf=0,lastPaint=0,accent='#58eac1';
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+function syncMotion(){
+  cancelAnimationFrame(raf);
+  lastPaint=0;
+  if(bgOn && !document.hidden && !motion.matches) raf=requestAnimationFrame(bgTick);
+  else bgCtx.clearRect(0,0,bgCanvas.width,bgCanvas.height);
+}
+document.addEventListener('visibilitychange',syncMotion);
+motion.addEventListener('change',syncMotion);
+function bgTick(now){
+  raf=requestAnimationFrame(bgTick);
+  const elapsed=now-lastPaint;
+  if(elapsed < (document.body.classList.contains('lowq') ? 45 : 15)) return;
+  lastPaint=now;
+  const dt=Math.min(48,elapsed)*.034;
   bgCtx.clearRect(0,0,bgCanvas.width,bgCanvas.height);
-  const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#00ff88';
   bgCtx.fillStyle = accent;
   for(const p of bgParticles){
-    p.y -= p.v;
+    p.y -= p.v*dt;
+    p.x += Math.cos(p.y*.012+p.r*5)*dt*.2;
     if(p.y < -4){ p.y = bgCanvas.height + 4; p.x = Math.random()*bgCanvas.width; }
-    bgCtx.globalAlpha = p.a;
+    bgCtx.globalAlpha = p.a*.46;
     bgCtx.beginPath(); bgCtx.arc(p.x, p.y, p.r, 0, 6.283); bgCtx.fill();
   }
   bgCtx.globalAlpha = 1;
 }
-requestAnimationFrame(bgTick);
+syncMotion();
 
-function scoreOf(name){ const sc = (S.scores||{})[name]; return (typeof sc === 'number') ? sc : null; }
+const targets=['YouTube','Discord','Telegram','Google'];
+const id=k=>document.getElementById(k);
+const dial=id('circle');
+dial.addEventListener('pointermove',e=>{
+  if(document.body.matches('.compact,.lowq')||motion.matches)return;
+  dial.style.setProperty('--x',20+60*e.offsetX/dial.clientWidth+'%');
+  dial.style.setProperty('--y',-5+35*e.offsetY/dial.clientHeight+'%');
+});
+dial.addEventListener('pointerleave',()=>{
+  dial.style.removeProperty('--x');
+  dial.style.removeProperty('--y');
+});
+const tr=(ru,en)=>LANG==='RU'?ru:en;
+const cleanName=n=>String(n||'').replace(/\.bat$/i,'').replace(/^general \((.+)\)$/i,'$1');
+const success=r=>targets.filter(k=>Number.isFinite(r?.[k]));
+const scoreOf=n=>{
+ const row=S.profile_report?.results?.[n];
+ if(!row)return -1;
+ const ms=success(row).map(k=>row[k]).sort((a,b)=>a-b);
+ const mid=Math.floor(ms.length/2);
+ const median=ms.length?(ms[mid]+ms[Math.floor((ms.length-1)/2)])/2:0;
+ return ms.length*1000000-median;
+};
+function scanPanel(){
+ const t=S.autotest||{}, r=S.profile_report||{}, count=Object.keys(r.results||{}).length;
+ const baseline=Object.keys(r.baseline||{}).length?tr('Без Zapret ','Without Zapret ')+success(r.baseline).length+'/4 · ':'';
+ const running=t.running;
+ id('scanProgress').hidden=!running;
+ id('scanProgress').max=t.total||1;
+ id('scanProgress').value=count;
+ id('scanButton').textContent=running?tr('Стоп','Stop'):tr('Проверить все','Test all');
+ id('scanTitle').textContent=running?(t.index? t.index+'/'+t.total+' · '+cleanName(t.strategy):tr('Без Zapret','Baseline')):tr('Проверка HTTPS','HTTPS check');
+ const note=tr('Время ответа в мс. Прочерк — нет замера.','Response time in ms. A dash means untested.');
+ const stamp=r.time? r.time+' · ':'';
+ let summary=stamp+baseline+note;
+ if(!count)summary=tr('Проверим четыре адреса без Zapret и с каждым профилем.','Test four sites before and after starting each profile.');
+ if(r.state==='cancelled') summary=tr('Остановлено. ','Stopped. ')+summary;
+ if(t.outcome==='failed'&&!running)summary=tr('Ошибка проверки. Подробности в журнале.','Check failed. See log.');
+ if(t.outcome==='no_match'&&!running)summary=tr('Нет успешных подключений.','No successful connections.');
+ if(window.wasScanning&&!running&&t.outcome==='done'&&S.status==='ON')id('stratmodal').classList.remove('open');
+ window.wasScanning=running;
+ id('scanNote').textContent=summary;
+}
 function setSort(mode){
   SORT = mode;
   document.getElementById('sortaz').classList.toggle('on', mode==='az');
@@ -342,6 +562,8 @@ function setSort(mode){
 }
 
 function T(key, vars){
+  const names={auto_restart_lbl:'Перезапуск при сбое',start_min:'Запускать свёрнутым',hotkey_lbl:'Горячая клавиша',auto_rotate_lbl:'Смена стратегии при сбоях',settings_title:'Настройки',btn_start:'Включить',btn_stop_action:'Остановить',status_ready:'Готов к запуску',status_on:'Подключено',btn_strategy:'Стратегия',btn_autotest:'Автоподбор',btn_update_check:'Обновления',theme:'Цвет акцента',gaming_lbl:'Игровой режим',idle_lbl:'Свернуть при простое (мин)'};
+  if(LANG==='RU' && Object.hasOwn(names,key)) return names[key];
   const d = (S.texts || {});
   let s = (d[key] !== undefined) ? d[key] : key;
   if(vars){ for(const k in vars){ s = String(s).split('{'+k+'}').join(vars[k]); } }
@@ -350,6 +572,7 @@ function T(key, vars){
 function applyI18n(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = T(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-title]').forEach(el=>{ el.title = T(el.dataset.i18nTitle); });
+  document.querySelectorAll('[data-ru]').forEach(el=>el.textContent=LANG==='EN'?el.dataset.en:el.dataset.ru);
   const lc = document.getElementById('langcode');
   if(lc) lc.textContent = (S.settings.lang || 'RU');
   const q = document.getElementById('stratq');
@@ -360,7 +583,16 @@ async function api(method, ...args){
   try { return await window.pywebview.api[method](...args); }
   catch(e){ console.log(method, e); return null; }
 }
-function toggle(){ api('toggle'); setTimeout(poll, 300); }
+let switching=false;
+async function toggle(){
+  if(S.autotest?.running){openStrategies(true);return;}
+  if(switching || S.status==='BUSY'||S.autotest?.running) return;
+  switching=true;
+  const ring=document.getElementById('circle');
+  ring.classList.add('busy');
+  try{ await api('toggle'); }finally{ switching=false; await poll(); }
+}
+function escaped(text){ const el=document.createElement('span');el.textContent=String(text);return el.innerHTML; }
 function renderStratList(){
   const q = (document.getElementById('stratq').value || '').toLowerCase();
   const list = document.getElementById('stratlist'); list.innerHTML = '';
@@ -370,20 +602,35 @@ function renderStratList(){
     const tags = (meta[n] && meta[n].tags) || [];
     return tags.some(t=>String(t).toLowerCase().includes(q));
   });
-  if(SORT==='score') names = names.slice().sort((a,b)=>(scoreOf(b)??-1)-(scoreOf(a)??-1));
+  const r=S.profile_report||{};
+  if(SORT==='score') names.sort((a,b)=>scoreOf(b)-scoreOf(a));
+  else names.sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
   names.forEach(name=>{
-    const sc = scoreOf(name);
-    const tags = ((meta[name] && meta[name].tags) || []).slice(0,3).join(' · ');
-    const right = (name===S.strategy?'&#10003; ':'') + (sc!==null ? Math.round(sc*100)+'%' : '');
-    const d=document.createElement('div');
+    const row=r.results?.[name];
+    const d=document.createElement('button');
+    d.disabled=!!S.autotest?.running;
     d.className='strat'+(name===S.strategy?' sel':'');
-    d.innerHTML=`<span>${name===S.favorite?'<b class="star">&#9733;</b> ':''}${name}` +
-      (tags?` <span style="color:var(--muted)">[${tags}]</span>`:'') + `</span><span>${right}</span>`;
-    d.onclick=async()=>{ await api('select_strategy',name); closeModals(); poll(); };
+    const label=document.createElement('span');
+    label.textContent=(name===S.favorite?'★ ':'')+cleanName(name);
+    if(r.best===name&&!S.autotest?.running){
+      const badge=document.createElement('small');badge.textContent=tr('Лучший замер','Best result');label.appendChild(badge);
+    }
+    d.appendChild(label);
+    for(const key of targets){
+      const cell=document.createElement('span'),value=row?.[key];
+      cell.className=Number.isFinite(value)?'pass':row?'miss':'';
+      cell.textContent=Number.isFinite(value)?value:row?'×':'—';
+      cell.title=key+' · '+(row?.error||value||tr('Нет замера','No result'));
+      d.appendChild(cell);
+    }
+    d.onclick=async()=>{ const res=await api('select_strategy',name); if(!res?.ok)toast(T('status_error')); closeModals(); poll(); };
     list.appendChild(d);
   });
+  if(!names.length) list.textContent=tr('Профиль не найден','No matches');
 }
-function openStrategies(){
+function openStrategies(byScore=false){
+  scanPanel();
+  SORT=byScore?'score':'az';
   document.getElementById('stratq').value = '';
   document.getElementById('stratq').placeholder = T('search_ph', {n: (S.strategies||[]).length});
   document.getElementById('stratq').oninput = renderStratList;
@@ -395,48 +642,12 @@ function openStrategies(){
 }
 async function setCompact(v){ await api('set_compact', v); poll(); }
 async function setChannel(c){ await api('set_setting', 'update_channel', c); poll(); }
-async function setQuality(q){ await api('set_setting', 'quality', q); poll(); }
-async function setMode(m){ await api('set_setting', 'ui_mode', m); poll(); }
+
+
 async function doRollback(){
   if(!confirm(T('confirm_rollback'))) return;
   const r = await api('rollback_update');
   if(r && !r.ok) toast(T('rollback_fail'));
-}
-let WIZ_STEP = 0;
-function wizRender(){
-  const body = document.getElementById('wizbody');
-  const texts = [T('wiz_s1'), T('wiz_s2'), T('wiz_s3')];
-  body.textContent = texts[Math.min(WIZ_STEP, 2)];
-  document.getElementById('wiznext').style.display = WIZ_STEP >= 2 ? 'none' : '';
-  document.getElementById('wizmanual').style.display = WIZ_STEP === 1 ? '' : 'none';
-  document.getElementById('wizauto').style.display = WIZ_STEP === 1 ? '' : 'none';
-  if(WIZ_STEP === 2) setTimeout(closeModals, 2500);
-}
-function openWizard(){ WIZ_STEP = 0; wizRender(); document.getElementById('wizmodal').classList.add('open'); }
-function wizNext(){ WIZ_STEP = Math.min(2, WIZ_STEP + 1); wizRender(); }
-function wizManual(){ window._wizDone = true; closeModals(); openStrategies(); }
-async function wizAutoTest(){ window._wizDone = true; closeModals(); await autoTest(); }
-async function runSpeedtest(){
-  const r = await api('speedtest');
-  const box = document.getElementById('speedbody'); box.innerHTML = '';
-  if(!r || !r.ok){ box.textContent = T('speedtest_none'); }
-  else {
-    const add = (e, label)=>{
-      if(!e) return;
-      const d = document.createElement('div'); d.style.margin = '8px 0'; d.style.fontSize = '12px';
-      d.innerHTML = `<b style="color:var(--accent)">${label}</b> · ${e.ts} · ${e.status} · <b>${Math.round(e.score*100)}%</b><br>` +
-        Object.entries(e.results || {}).map(([k,v])=>`${k}: ${v>=0 ? v+T('ms_suffix') : 'FAIL'}`).join(' · ');
-      box.appendChild(d);
-    };
-    add(r.previous, 'PREV');
-    add(r.current, 'NOW');
-    if(r.history && r.history.length > 2){
-      const h = document.createElement('div'); h.style.cssText = 'margin-top:8px;font-size:11px;color:var(--muted)';
-      h.textContent = r.history.map(e=>`${e.ts} ${e.status} ${Math.round(e.score*100)}%`).join(' | ');
-      box.appendChild(h);
-    }
-  }
-  document.getElementById('speedmodal').classList.add('open');
 }
 function openDiscordId(){
   const inp = document.getElementById('discordid');
@@ -474,7 +685,7 @@ function hotkeyMatches(e, spec){
 document.addEventListener('keydown', e=>{
   const tag = (e.target && e.target.tagName) || '';
   if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-  if(hotkeyMatches(e, (S.settings || {}).hotkey_toggle)){
+  if(!S.global_hotkey && hotkeyMatches(e, (S.settings || {}).hotkey_toggle)){
     e.preventDefault(); toggle(); return;
   }
   if(e.ctrlKey && e.shiftKey && (e.key==='c'||e.key==='C'||e.key==='с'||e.key==='С')){
@@ -483,6 +694,16 @@ document.addEventListener('keydown', e=>{
   if(e.key==='F12'){ e.preventDefault(); document.getElementById('gear').click(); }
 });
 function closeModals(){ document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open')); }
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m) closeModals()}));
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  if(document.querySelector('.modal.open'))closeModals();else closeDrawer();
+ }
+});
+for(const id of ['stratmodal','changelog']){
+ const x=document.createElement('button'); x.className='closeCard'; x.textContent='×'; x.onclick=closeModals;
+ document.querySelector('#'+id+' h3').appendChild(x);
+}
 function openDrawer(){ document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').classList.add('open'); }
 function closeDrawer(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
 document.getElementById('gear').onclick=openDrawer;
@@ -492,20 +713,16 @@ async function tgl(key, el){
   if(key==='lang'){ val = (S.settings.lang||'RU')==='RU' ? 'EN':'RU'; }
   else if(key==='theme_mode'){ val = (S.settings.theme_mode||'dark')==='light' ? 'dark':'light'; el.classList.toggle('on', val==='light'); }
   else { val = !S.settings[key]; el.classList.toggle('on', val); }
-  await api('set_setting', key, val); poll();
+  const result=await api('set_setting', key, val); if(!result?.ok) toast(T('save_fail')); poll();
 }
 async function autoTest(){
-  if(!confirm(T('confirm_autotest'))) return;
-  const r = await api('auto_test_strategies');
-  if(!r || !r.ok) toast(T('autotest_fail'));
-  poll();
-}
-async function probeNow(){
-  const r = await api('probe_now');
-  if(r && r.services){
-    const lines = Object.entries(r.services).map(([k,v])=>`${k}: ${v>=0 ? v+T('ms_suffix') : 'FAIL'}`);
-    alert(lines.join('\n'));
-  }
+  if(S.autotest?.running){await api('cancel_scan');return;}
+  if(S.backend==='mock'){toast(tr('Тест доступен в рабочем режиме','Tests require normal mode'));return;}
+  if(S.status!=='OFF'){toast(tr('Сначала отключите Zapret','Turn Zapret off first'));return;}
+  if(!confirm(tr('Временно запустить все профили по очереди? Соединение может прерываться. Лучший рабочий профиль включится автоматически.','Test each profile? Connections may be interrupted. The best working profile will start automatically.')))return;
+  const r=await api('auto_test_strategies');
+  if(!r?.ok)toast(r?.error==='external'?tr('Запущена другая копия Zapret','Another instance is active'):T('autotest_fail'));
+  await poll();
 }
 function toast(msg){
   const box = document.getElementById('toasts');
@@ -514,30 +731,16 @@ function toast(msg){
   setTimeout(()=>{ el.style.opacity = '0'; setTimeout(()=>el.remove(), 250); }, 4200);
 }
 window.alert = function(msg){ toast(String(msg)); };
-const hist = {cpu: [], ram: [], ping: []};
-let HIST_MAX = 90;
-function drawSpark(){
-  const cv = document.getElementById('spark'), ctx = cv.getContext('2d');
-  ctx.clearRect(0,0,cv.width,cv.height);
-  const draw = (arr, color, scale, norm)=>{
-    if(arr.length < 2) return;
-    ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.beginPath();
-    arr.forEach((v,i)=>{ const x = i*(cv.width/(Math.max(scale, arr.length)-1));
-      const val = norm ? norm(v) : v;
-      const y = cv.height - (val/100)*(cv.height-4) - 2;
-      i ? ctx.lineTo(x,y) : ctx.moveTo(x,y); });
-    ctx.stroke();
-  };
-  draw(hist.cpu, getComputedStyle(document.documentElement).getPropertyValue('--accent') || '#00ff88', HIST_MAX);
-  draw(hist.ram, '#4a7dff', HIST_MAX);
-  draw(hist.ping, '#ffd24a', HIST_MAX, v=>Math.min(100, (v/300)*100));
-}
-function pushHist(cpu, ram, ping){
-  hist.cpu.push(Number(cpu)||0); hist.ram.push(Number(ram)||0);
-  const p = (typeof ping === 'number' && ping >= 0) ? ping : (hist.ping.length ? hist.ping[hist.ping.length-1] : 0);
-  hist.ping.push(p);
-  if(hist.cpu.length > HIST_MAX){ hist.cpu.shift(); hist.ram.shift(); hist.ping.shift(); }
-  drawSpark();
+async function checkVersion(button){
+  button.disabled=true;
+  const ru=LANG==='RU';
+  button.textContent=ru?'Проверяем…':'Checking…';
+  try{
+    const r=await api('check_update');
+    if(!r?.ok)toast(ru?'Проверка обновлений не удалась':'Update check failed');
+    else if(!r.available) toast(ru?'Установлена последняя версия':'You are up to date');
+    else { closeDrawer(); await poll(); }
+  }finally{button.disabled=false; button.textContent=T('btn_update_check');}
 }
 async function doUpdate(){
   const r = await api('perform_update');
@@ -554,14 +757,6 @@ async function updateZapret(){
   } else if(r && r.ok){ alert(T('pkg_latest')); }
   else alert(T('pkg_check_fail'));
 }
-async function netProfile(){
-  const net = (S.network && (S.network.ssid || S.network.network_key)) || '?';
-  if(!confirm(T('net_remember_q', {s: S.strategy, n: net}))) return;
-  const r = await api('save_network_profile');
-  alert(r && r.ok ? T('net_saved', {n: r.network}) : T('net_fail'));
-  poll();
-}
-let listsCache = null;
 async function openProxy(){
   const r = await api('get_proxy_info');
   if(r){
@@ -587,8 +782,13 @@ async function saveProxy(){
   else { toast(T('save_fail')); }
 }
 async function proxyToggle(){
-  await api('toggle_proxy');
-  setTimeout(openProxy, 500);
+  const btn=id('proxySwitch');
+  btn.disabled=true;
+  const result=await api('toggle_proxy', S.proxy!=='ON');
+  if(!result?.ok)toast(result?.error||tr('Не удалось изменить состояние Telegram','Telegram switch failed'));
+  await poll();
+  await openProxy();
+  btn.disabled=false;
 }
 function copyProxyLink(){
   const el = document.getElementById('proxylink');
@@ -631,9 +831,16 @@ function fmt(sec){
         s=String(sec%60).padStart(2,'0');
   return `${h}:${m}:${s}`;
 }
-function setTheme(color){ document.documentElement.style.setProperty('--accent', color); }
+function setTheme(color){ if(typeof color!=='string')return; if(color.toLowerCase()==='#00ff88' && S.settings.theme!=='Custom')color='#65e8c4'; if(!/^#[a-f0-9]{6}$/i.test(color))return; accent=color; document.documentElement.style.setProperty('--accent', color); }
 
+let polling=false;
 async function poll(){
+ if(polling || document.hidden)return;
+ polling=true;
+ try{await refreshState();}finally{polling=false;}
+}
+document.addEventListener('visibilitychange',poll);
+async function refreshState(){
   const s = await api('get_state'); if(!s) return;
   S = s;
   const lang = s.settings.lang || 'RU';
@@ -642,14 +849,14 @@ async function poll(){
     document.documentElement.lang = (lang === 'EN') ? 'en' : 'ru';
     applyI18n();
   }
-  document.getElementById('ver').textContent = `v${s.version} • ${T('changelog_hint')}`;
-  document.getElementById('ver').title = (s.package ? ('package: ' + s.package) : '') + (s.backend ? (' | backend: ' + s.backend) : '');
+  document.getElementById('ver').textContent='v'+s.version;
+  document.getElementById('ver').title=T('btn_changelog');
   document.body.classList.toggle('compact', !!s.compact);
   const circle=document.getElementById('circle');
   const action=document.getElementById('action');
   const timer=document.getElementById('timer');
   const statusline=document.getElementById('statusline');
-  circle.classList.remove('busy');
+  circle.classList.toggle('busy',switching || s.status==='BUSY');
   if(s.status==='ON'){
     circle.classList.add('on'); action.textContent=T('btn_stop_action'); timer.style.display='';
     timer.textContent=fmt(s.uptime); statusline.textContent=T('status_on');
@@ -659,46 +866,40 @@ async function poll(){
     circle.classList.remove('on'); action.textContent=T('btn_start'); timer.style.display='none';
     statusline.textContent = T('status_' + (s.status_key || 'ready'));
   }
-  if(s.first_run && !window._wizDone){
-    window._wizDone = true;
-    setTimeout(openWizard, 600);
-  }
-  document.getElementById('strat').textContent = s.strategy;
-  document.getElementById('cpu').innerHTML = `CPU <b>${s.hud.CPU}%</b>`;
-  document.getElementById('ram').innerHTML = `RAM <b>${s.hud.RAM}%</b>`;
+  document.getElementById('strat').textContent = (s.strategy||'').replace(/\.bat$/i,'').replace(/^general \((.+)\)$/i,'$1');
   if(!splashDone){
-    if(s.settings.minimal || s.settings.intro === false) hideSplash();
-    else if(!window._splashTimer) window._splashTimer = setTimeout(hideSplash, 2000);
+    if(s.settings.intro === false) hideSplash();
+    else startIntro();
   }
   const effQ = s.effective_quality || 'medium';
-  HIST_MAX = effQ === 'low' ? 30 : (effQ === 'high' ? 90 : 60);
   document.body.classList.toggle('lowq', effQ === 'low');
-  const wantBg = s.settings.snow ? (effQ === 'high' ? 80 : (effQ === 'medium' ? 45 : 24)) : 0;
-  bgOn = wantBg > 0;
+  const wantBg = s.settings.snow ? (effQ === 'low' ? 10 : 24) : 0;
+  if(bgOn !== (wantBg>0)){ bgOn=wantBg>0; syncMotion(); }
   if(wantBg && bgParticles.length !== wantBg) bgInit(wantBg);
-  pushHist(s.hud.CPU, s.hud.RAM, parseInt(s.hud.PING, 10));
-  document.getElementById('ping').innerHTML = `PING <b>${s.hud.PING}</b>`;
-  const by=document.getElementById('bypass');
-  by.className='hudchip '+(s.hud.BYPASS==='OK'?'ok':s.hud.BYPASS==='FAIL'?'fail':'');
-  by.innerHTML = `BYPASS <b>${s.hud.BYPASS}</b>`;
-  const svc = s.services || {};
-  const svcTotal = Object.keys(svc).length, svcOk = Object.values(svc).filter(v=>v>=0).length;
-  const srvEl = document.getElementById('srv');
-  srvEl.className = 'hudchip '+(svcTotal && svcOk===svcTotal ? 'ok' : svcTotal && svcOk===0 ? 'fail' : '');
-  srvEl.innerHTML = `SRV <b>${svcTotal ? svcOk+'/'+svcTotal : '--'}</b>`;
-  const tb=document.getElementById('testbar');
-  if(s.autotest && s.autotest.running){
-    tb.style.display=''; tb.textContent=T('autotest_line', {i:s.autotest.index, t:s.autotest.total, s:s.autotest.strategy});
-  } else if(s.test && s.test.running){
-    tb.style.display=''; tb.textContent=T('testing_line', {p:s.test.progress, t:s.test.total, line:s.test.line||''});
-  } else tb.style.display='none';
+  const ping = document.getElementById('ping');
+  ping.textContent = s.hud.PING==='---' ? '' : s.hud.PING.replace('ms',lang==='RU'?' мс':' ms');
+  id('proxySwitch').textContent=T(s.proxy==='ON'?'btn_stop_action':'btn_start');
+  if(window.lastProxy!==s.proxy) id('proxystat').textContent=s.proxy==='ON'?T('status_on'):'OFF';
+  window.lastProxy=s.proxy;
+  document.getElementById('telegram').classList.toggle('active',s.proxy==='ON');
+  scanPanel();
+  const scanKey=JSON.stringify([s.autotest,s.profile_report?.time,Object.keys(s.profile_report?.results||{}).length,s.favorite,s.strategy,lang]);
+  if(id('stratmodal').classList.contains('open') && window.lastScan!==scanKey){
+    const scroller=id('stratlist'),offset=scroller.scrollTop;
+    renderStratList();scroller.scrollTop=offset;window.lastScan=scanKey;
+  }
+  if(s.autotest?.running){
+    action.textContent=tr('Проверка','Testing');
+    statusline.textContent=s.autotest.index+' / '+s.autotest.total;
+    circle.classList.add('busy');
+  }
   const upd=document.getElementById('upd');
-  upd.style.display = s.update_available ? '' : 'none';
+  upd.style.display = s.update_available ? 'block' : 'none';
   // settings
-  for(const k of ['autorun','notifications','auto_restart','minimal','snow','minimized','gaming_mode','auto_rotate','discord_rpc','intro']){
+  for(const k of ['autorun','notifications','auto_restart','sound','snow','minimized','gaming_mode','auto_rotate','discord_rpc','intro']){
     document.getElementById('t-'+k).classList.toggle('on', !!s.settings[k]);
   }
-  document.getElementById('t-lang').classList.toggle('on', s.settings.lang==='EN');
+
   document.getElementById('t-battery_saver').classList.toggle('on', !!s.settings.battery_saver);
   document.getElementById('t-theme_mode').classList.toggle('on', s.settings.theme_mode === 'light');
   document.body.classList.toggle('light', s.settings.theme_mode === 'light');
@@ -733,15 +934,6 @@ async function poll(){
   if(document.activeElement !== idle){
     idle.value = s.idle_hide_min || 0;
     idle.onchange = async ()=>{ await api('set_setting', 'idle_hide_min', idle.value); poll(); };
-  }
-  const q = s.quality || 'auto';
-  for(const name of ['auto','low','medium','high']){
-    document.getElementById('q-'+name).classList.toggle('on', q === name);
-  }
-  const mode = s.settings.ui_mode || 'advanced';
-  document.body.classList.toggle('mode-simple', mode === 'simple');
-  for(const name of ['simple','advanced','expert']){
-    document.getElementById('m-'+name).classList.toggle('on', mode === name);
   }
   const ch = s.update_channel || 'stable';
   document.getElementById('ch-stable').classList.toggle('on', ch === 'stable');
