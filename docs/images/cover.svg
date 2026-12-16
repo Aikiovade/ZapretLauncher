@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="320" viewBox="0 0 1120 320" role="img" aria-labelledby="title">
+  <title id="title">ZapretLauncher by Aikio — скачать для Windows 10 и 11 x64</title>
+  <defs>
+    <radialGradient id="sky" cx="78%" cy="74%" r="65%">
+      <stop stop-color="#4ccabe"/><stop offset=".29" stop-color="#186384"/><stop offset=".7" stop-color="#0d233e"/><stop offset="1" stop-color="#091425"/>
+    </radialGradient>
+    <linearGradient id="fade"><stop stop-color="#08111f"/><stop offset=".32" stop-color="#08111f" stop-opacity=".97"/><stop offset=".69" stop-color="#08111f" stop-opacity="0"/></linearGradient>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#f2ffff"/><stop offset="1" stop-color="#61efd6"/></linearGradient>
+    <clipPath id="frame"><rect width="1120" height="320" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1120" height="320" fill="url(#sky)"/>
+    <path d="M470 55h2m68 77h2m14-103h1m48 48h3m23 47h2m16-89h1m58 14h2m26 68h1m77-98h1m64 18h2m101 41h2m54-44h3m38 78h1m-53 19h2m-337 18h2m-100 46h2" stroke="#bce6ff" stroke-width="2" stroke-linecap="round"/>
+    <g transform="translate(860 137)" fill="none" stroke="#89fff1">
+      <circle r="124" opacity=".22"/>
+      <circle r="110" stroke-width="6" stroke-dasharray="1 5.912" opacity=".66"/>
+      <circle r="99" stroke-width="2" stroke-dasharray="28 23.837" opacity=".6"/>
+      <circle r="87" stroke-width="1.5" opacity=".78"/>
+      <path d="M-83-26A87 87 0 0 1 43-76" stroke="#e4ffff" stroke-width="4" stroke-linecap="round"/>
+      <path fill="url(#ice)" stroke="none" d="M-32-46H50L-9 24H49L31 46H-50L9-24H-50Z"/>
+    </g>
+    <path fill="#407f9c" d="M340 270L520 159 585 210 652 153 739 229 786 201 867 253 982 143 1010 162 1069 114 1120 149V320H340Z"/>
+    <path fill="#92d7dc" d="M652 153L716 209 675 186 683 203ZM982 143L955 185 964 163 923 200ZM1069 114L1035 165 1043 143 1010 162Z"/>
+    <path fill="#194364" d="M310 263L495 156 561 188 627 232 701 196 810 260 869 274 955 210 993 215 1078 151 1120 174V320H310Z"/>
+    <path fill="#102a45" d="M300 294L553 214 665 252 732 235 811 287 890 289 1001 243 1064 212 1120 201V320H300Z"/>
+    <path fill="#091629" d="M300 285L530 218 634 278 742 278 845 316 982 281 1120 229V320H300Z"/>
+    <rect width="1120" height="320" fill="url(#fade)"/>
+    <g font-family="Segoe UI,Arial,sans-serif">
+      <text x="58" y="58" fill="#76eed9" font-size="17" font-weight="600" letter-spacing="3">BY AIKIO</text>
+      <text x="54" y="133" font-size="66" letter-spacing="-2" font-weight="700" fill="#f3f8ff">Zapret<tspan fill="#74eed6">Launcher</tspan></text>
+      <text x="58" y="178" font-size="23" fill="#c6d9ed">24 стратегии · Автоподбор профиля · Telegram</text>
+      <rect x="57" y="212" width="344" height="62" rx="18" fill="#72edd5"/>
+      <path d="M91 229v20m-8-8 8 8 8-8m-19 10v5h22v-5" fill="none" stroke="#082232" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="120" y="251" font-size="22" font-weight="700" fill="#082232">Скачать для Windows</text>
+      <text x="425" y="250" font-size="18" fill="#cbdbec">10 / 11 · x64</text>
+    </g>
+  </g>
+</svg>

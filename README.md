@@ -1,59 +1,73 @@
-<div align="center">
+[![ZapretLauncher by Aikio — скачать для Windows 10 и 11 x64](docs/images/cover.svg)](https://github.com/Aikiovade/ZapretLauncher/releases/download/v17.6.2/ZapretLauncher-17.6.2-setup.exe)
 
-# 🚀 ZapretLauncher v17.6.2
+<p align="center">
+  <strong><a href="https://github.com/Aikiovade/ZapretLauncher/releases/download/v17.6.2/ZapretLauncher-17.6.2-setup.exe">Скачать 17.6.2</a></strong>　·　
+  <a href="https://github.com/Aikiovade/ZapretLauncher/releases/latest">Что нового</a>　·　
+  <a href="https://github.com/Aikiovade/ZapretLauncher/issues">Сообщить об ошибке</a>
+</p>
 
-### **Удобный и производительный лаунчер для автоматической настройки и управления обходом блокировок Zapret (YouTube, Discord) и ускорения Telegram в Windows**
+**ZapretLauncher** помогает подобрать стратегию Zapret для вашей сети. Лаунчер проверяет доступность YouTube, Discord, Telegram и Google, сравнивает результаты и запускает лучший профиль. Если вы уже знаете, какая стратегия работает, выберите её вручную.
 
-[![Версия](https://img.shields.io/github/v/release/Aikiovade/ZapretLauncher?style=for-the-badge&color=7289da&label=Версия)](https://github.com/Aikiovade/ZapretLauncher/releases/latest)
-[![Windows](https://img.shields.io/badge/ОС-Windows%2010%2F11-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Aikiovade/ZapretLauncher)
-[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![Загрузки](https://img.shields.io/github/downloads/Aikiovade/ZapretLauncher/total?style=for-the-badge&color=brightgreen)](https://github.com/Aikiovade/ZapretLauncher/releases)
-[![Лицензия](https://img.shields.io/github/license/Aikiovade/ZapretLauncher?style=for-the-badge)](./LICENSE)
+<p align="center">
+  <img src="docs/images/home.png" width="32%" alt="Главное окно с кнопкой включения и выбором стратегии">
+  <img src="docs/images/profiles.png" width="32%" alt="Список профилей с поиском и кнопкой «Проверить все»">
+  <img src="docs/images/settings.png" width="32%" alt="Настройки запуска, уведомлений и оформления">
+</p>
 
-</div>
+## Первый запуск
 
----
+1. **Установите лаунчер.** Скачайте файл `ZapretLauncher-17.6.2-setup.exe` и нажмите **Установить**. Ярлык появится на рабочем столе. Файл `.bin` нужен только для обновления старых версий.
+2. **Откройте «Стратегия» → «Проверить все».** Лаунчер сначала проверит соединение без Zapret, затем по очереди запустит 24 профиля. Во время проверки связь может ненадолго прерываться.
+3. **Дождитесь окончания проверки.** Если есть успешные ответы, лаунчер включит лучший профиль. Результаты останутся в разделе **Профили**.
 
-## 🌟 Возможности ZapretLauncher
+> [!TIP]
+> Если сейчас идёт звонок или загрузка, отложите проверку. Знакомый профиль можно выбрать в списке и запустить кнопкой **Включить**.
 
-- ⚡ **Быстрый запуск и смена стратегий:** Запуск winws2 в один клик и мгновенное переключение стратегий обхода без перезапуска.
-- ✈️ **Интеграция TgWsProxy:** Встроенный прокси-сервер для убирания задержек и ускорения работы Telegram Desktop.
-- 🛡️ **Авто-рестарт (Watchdog):** Фоновый мониторинг работы — если процесс завершится, лаунчер перезапустит его при включённом авторестарте.
-- 🔄 **Обновление из настроек:** Быстрая онлайн-проверка версий и установка обновлений с проверкой контрольной суммы.
-- 🎨 **Темы и Мультиязычность:** Различные варианты оформления интерфейса и поддержка двух языков (RU / EN).
-- 📁 **Экспорт / Импорт:** Сохранение и загрузка настроек лаунчера в один клик.
+## Как читать результаты
 
----
+В каждой строке показано время ответа четырёх сервисов в миллисекундах. Сначала лаунчер сравнивает число успешных ответов. При равном счёте побеждает профиль с меньшей медианой времени ответа.
 
-## Установка 17.6.2
+Например, профиль с **4 из 4** успешных ответов и медианой 180 мс обойдёт профиль с **3 из 4** и медианой 90 мс. Если вам важен конкретный сервис, посмотрите его столбец и выберите профиль вручную.
 
-Для Windows 10 и 11 x64 [скачайте установщик ZapretLauncher 17.6.2](https://github.com/Aikiovade/ZapretLauncher/releases/download/v17.6.2/ZapretLauncher-17.6.2-setup.exe). Закройте предыдущую версию в трее, запустите установщик и нажмите «Установить». Ярлык ZapretLauncher автоматически появится на рабочем столе всех пользователей. В приложении используется [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+## Управление
 
-Откройте список стратегий и нажмите «Проверить все». При успешной проверке лаунчер выберет и запустит лучший профиль. При отмене или отсутствии успешных подключений запуск не выполняется.
+| Задача | Как выполнить |
+| --- | --- |
+| Включить или остановить Zapret | Нажмите центральную кнопку или <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> |
+| Управлять прокси Telegram отдельно | Нажмите **Telegram** внизу главного окна |
+| Восстановить работу после сбоя | Включите **Перезапуск при сбое** в настройках |
+| Сменить тему или цвет акцента | Откройте **Настройки → Оформление** |
+| Посмотреть историю изменений | Нажмите номер версии в правом нижнем углу |
 
-В архив входит [Flowseal 2.0.0](https://github.com/Flowseal/zapret-discord-youtube/releases/tag/2.0.0) и TgWsProxy из версии 17.5. Лаунчер запускает профиль без установки постоянной службы.
+## Обновление и помощь
 
-Для проверки интерфейса без запуска драйвера используйте `python webapp.py --dev`.
+<details>
+<summary><strong>Как обновиться с 17.6 или 17.6.1?</strong></summary>
 
----
+Остановите активную стратегию, откройте **Настройки → Обновления** и нажмите **Установить обновление**. Лаунчер сверит SHA-256 установщика и передаст ему управление. После успешного обновления приложение откроется снова.
 
-## Обновления
+Если на экране осталось окно ошибки старого установщика, отмените ту установку. Закройте лаунчер через меню в трее и запустите [последний установщик](https://github.com/Aikiovade/ZapretLauncher/releases/latest). Если Windows всё ещё сообщает, что `Zapret.exe` занят, перезагрузите компьютер перед повторной установкой.
 
-В настройках нажмите «Обновления». Если доступна новая версия, остановите активную стратегию и нажмите «Установить обновление». Лаунчер сверит SHA-256 установщика и запустит его. После успешной установки приложение откроется снова.
+</details>
 
-Версия 17.6.2 читает файл `update_info.json` из ветки `main`. Поля `installer_url` и `installer_sha256` относятся к установщику. Поля `download_url` и `hash` нужны старым клиентам для замены исполняемого файла. Обновляйте манифест после публикации файлов релиза.
+<details>
+<summary><strong>Что делать, если окно не открывается?</strong></summary>
 
-## ⌨️ Горячие клавиши
+Для работы нужны Windows 10 или 11 x64 и [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). При обычном запуске лаунчер запрашивает права администратора. Для готовой сборки Python устанавливать не нужно.
 
-- `Ctrl + Shift + Z` — Включение / Выключение обхода.
-- `Клик на версию` — История изменений («Что нового»).
-- `Колёсико мыши` — Прокрутка списка доступных стратегий.
+</details>
 
----
+<details>
+<summary><strong>Почему после проверки лаунчер остался выключенным?</strong></summary>
 
-## 🛠️ Сборка из исходного кода
+Если вы отменили проверку или ни один профиль не получил успешного ответа, автозапуска не будет. Сравните результаты с замером без Zapret и проверьте, не запущена ли другая копия программы. Проверка HTTPS показывает доступность адресов, но не измеряет скорость загрузки видео или качество голосовой связи.
 
-Понадобятся Python 3.11 и Inno Setup 6.7 с командой `iscc` в PATH. Для ручной установки используйте файл `dist/ZapretLauncher-17.6.2-setup.exe`.
+</details>
+
+<details>
+<summary><strong>Как собрать лаунчер из исходников?</strong></summary>
+
+Понадобятся Python 3.11 и Inno Setup 6.7 с командой `iscc` в PATH. Откройте PowerShell в корне проекта и выполните команды.
 
 ```powershell
 python -m pip install -r requirements.txt pyinstaller
@@ -61,10 +75,12 @@ python -m PyInstaller --noconfirm Zapret.spec
 iscc installer/zapret_launcher.iss
 ```
 
+Установщик появится в `dist`. Для просмотра интерфейса без запуска драйвера используйте `python webapp.py --dev`.
+
+Лаунчер читает [манифест обновлений](update_info.json) из ветки `main`. Поля `installer_url` и `installer_sha256` относятся к установщику. Поля `download_url` и `hash` нужны старым клиентам для замены исполняемого файла. Обновляйте манифест после публикации файлов релиза.
+
+</details>
+
 ---
 
-## ❤️ Благодарности и Авторство
-
-- **[bol-van/zapret](https://github.com/bol-van/zapret)** — создатель оригинальной утилиты `zapret` и компонента `winws`.
-- **[Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube)** — автор набора стратегий для Windows и проекта `tg-ws-proxy`.
-- **[Aikiovade/ZapretLauncher](https://github.com/Aikiovade/ZapretLauncher)** — автор GUI-лаунчера.
+**[Aikio](https://github.com/Aikiovade)** · [Лицензия MIT](LICENSE) · [Движок Zapret](https://github.com/bol-van/zapret) · [Профили Flowseal 2.0.0](https://github.com/Flowseal/zapret-discord-youtube/releases/tag/2.0.0)
