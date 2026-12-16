@@ -374,7 +374,12 @@ def test_single_setup_payload_and_version():
     from pathlib import Path
     script = (Path(ROOT) / "installer" / "zapret_launcher.iss").read_text("utf-8-sig")
     assert f'#define AppVersion "{app.CURRENT_VERSION}"' in script
-    assert script.count("Source: ") == 1
+    payloads = [line for line in script.splitlines()
+                if line.startswith("Source: ") and "dontcopy" not in line]
+    assert payloads == ['Source: "{#Payload}"; DestDir: "{app}"; Flags: ignoreversion']
+    shortcut = next(line for line in script.splitlines() if "{commondesktop}" in line)
+    assert r'Filename: "{app}\Zapret.exe"' in shortcut
+    assert "Check:" not in shortcut and "Tasks:" not in shortcut
     assert r'..\dist\Zapret.exe' in script
     assert "--install-service" not in script
     assert "[Components]" not in script
